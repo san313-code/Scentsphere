@@ -32,11 +32,8 @@ footer{border-top:1px solid;font-size:.9rem}
 .service-card h2,.contact-panel h2,.checkout-panel h2{max-width:24rem;margin:0 0 1.25rem}
 .delivery-details{border-top:1px solid color-mix(in srgb,var(--ink) 18%,transparent);padding-top:.75rem}
 .delivery-details dt{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
-.tracking-form label{display:block;font-size:.78rem;font-weight:600;margin-bottom:.35rem}
-.tracking-form div{display:flex}
-.tracking-form input{min-width:0;flex:1;height:3rem;border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);background:transparent;color:var(--ink);padding:.65rem}
-.tracking-form button{border-left:0;padding:.65rem 1.25rem}
-.tracking-result{min-height:2.5rem;margin:1rem 0 0;font-size:.85rem;opacity:.7}
+.service-card>p:not(.eyebrow){max-width:28rem}
+.service-link{display:inline-block;margin-top:1.25rem;border:1px solid var(--ink);color:var(--ink);padding:.55rem .9rem;text-decoration:none;font-size:.85rem}
 .contact-checkout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;padding-block:3rem}
 .contact-panel{background:var(--tint)}
 .contact-links{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:1.25rem}
