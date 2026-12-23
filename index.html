@@ -15,6 +15,8 @@
     <a href="#categories">Categories</a>
     <a href="#catalog">Fragrances</a>
     <a href="#reviews">Reviews</a>
+    <a href="#delivery">Delivery</a>
+    <a href="#contact">Contact</a>
     <a href="#story">Our story</a>
   </nav>
   <div class="header-actions">
@@ -143,12 +145,68 @@
   </div>
 </section>
 <section class="story" id="story">
-<h2>Made slowly, in small batches</h2>
-<div><p>Each Scentsphere fragrance is an eau de parfum, blended by hand and rested for six weeks before bottling.</p>
-<p>Spray once on the wrist and give it an hour. The top notes fade first, and what stays is the scent you will live with.</p></div>
+<div>
+  <p class="eyebrow">About us</p>
+  <h2>Made slowly, in small batches</h2>
+</div>
+<div>
+  <p>Each Scentsphere fragrance is an eau de parfum, blended by hand and rested for six weeks before bottling.</p>
+  <p>We source from respected fragrance houses and choose scents for their character, quality and lasting wear. Every bottle is selected to offer a distinctive, considered alternative to mainstream perfumery.</p>
+</div>
+</section>
+<section class="service-grid" id="delivery">
+  <article class="service-card">
+    <p class="eyebrow">Delivery information</p>
+    <h2>Carefully packed, delivered reliably</h2>
+    <dl class="delivery-details">
+      <dt>Areas</dt><dd>South Africa nationwide</dd>
+      <dt>Processing</dt><dd>1-2 working days</dd>
+      <dt>Delivery</dt><dd>2-5 working days after dispatch</dd>
+      <dt>Fees</dt><dd>Calculated by area and order size at checkout</dd>
+    </dl>
+  </article>
+  <article class="service-card" id="tracking">
+    <p class="eyebrow">Order tracking</p>
+    <h2>Follow your order</h2>
+    <form class="tracking-form" id="trackingForm">
+      <label for="orderNumber">Order number</label>
+      <div>
+        <input id="orderNumber" name="orderNumber" type="text" placeholder="e.g. SP-10245" required>
+        <button type="submit">Track</button>
+      </div>
+    </form>
+    <p class="tracking-result" id="trackingResult" aria-live="polite">Enter the order number from your confirmation.</p>
+  </article>
+</section>
+<section class="contact-checkout" id="contact">
+  <article class="contact-panel">
+    <p class="eyebrow">Contact us</p>
+    <h2>We are here to help</h2>
+    <p>Questions about a scent, stock or an existing order?</p>
+    <div class="contact-links">
+      <a href="https://wa.me/?text=Hello%20Scentsphere%2C%20I%20need%20help%20with%20my%20order." target="_blank" rel="noopener">WhatsApp</a>
+      <a href="mailto:hello@scentsphere.co.za">Email</a>
+      <a href="#" aria-label="Instagram">Instagram</a>
+    </div>
+  </article>
+  <article class="checkout-panel">
+    <p class="eyebrow">Secure checkout</p>
+    <h2>Protected payments, coming soon</h2>
+    <p>Online checkout will support a verified payment provider when it is enabled for the store.</p>
+    <div class="checkout-badges"><span>Encrypted checkout</span><span>Payment protection</span></div>
+  </article>
 </section>
 </main>
-<footer>Scentsphere is a demonstration shop. No payments are taken.</footer>
+<footer class="site-footer">
+  <div><strong>Scentsphere</strong><p>Curated fragrance, delivered thoughtfully.</p></div>
+  <nav aria-label="Footer navigation">
+    <a href="#story">About us</a>
+    <a href="#catalog">Our collection</a>
+    <a href="#delivery">Delivery</a>
+    <a href="#tracking">Order tracking</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</footer>
 <dialog id="productDialog" class="product-dialog" aria-labelledby="detailName">
   <button class="dialog-close" id="dialogClose" type="button" aria-label="Close product details">&times;</button>
   <div id="productDetails"></div>

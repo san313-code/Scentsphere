@@ -228,6 +228,12 @@ $("resetFilters").onclick=()=>{
   });
   drawCatalog();
 };
+$("trackingForm").onsubmit=e=>{
+  e.preventDefault();
+  const orderNumber=$("orderNumber").value.trim().toUpper();
+  if(!orderNumber)return;
+  $("trackingResult").textContent=`Tracking for ${orderNumber} is not connected yet. Order tracking will appear here once the store is linked to a fulfillment system.`;
+};
 document.querySelectorAll("[data-category]").forEach(card=>{
   card.onclick=()=>{
     const filter=card.dataset.category;
