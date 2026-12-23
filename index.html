@@ -5,12 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Scentsphere</title>
 <meta name="claude:search" content="A one-page perfume store called Scentsphere. Visitors browse fragrances, filter the collection, save favorites, read reviews and add bottles to a shopping cart.">
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/favicon.png" type="image/png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header>
-  <a class="logo" href="#">Scentsphere</a>
+  <a class="logo" href="#"><img src="assets/logo.png" alt="Scentsphere Fragrances"></a>
   <nav aria-label="Main navigation">
     <a href="#categories">Categories</a>
     <a href="#catalog">Fragrances</a>
@@ -28,14 +29,15 @@
 <section id="bag" hidden aria-live="polite"></section>
 <main>
 <section class="hero">
-<div>
+<div class="hero-copy">
 <h1 id="name"></h1>
 <p id="mood"></p>
 <div class="picks" id="picks"></div>
 <dl><dt>Top</dt><dd id="top"></dd><dt>Heart</dt><dd id="heart"></dd><dt>Base</dt><dd id="base"></dd></dl>
 <button class="buy" id="add"></button>
 </div>
-<div class="stage" aria-hidden="true"><div class="cap"></div><div class="neck"></div><div class="bottle"><span id="label"></span></div></div>
+<video id="heroVideo" autoplay muted loop playsinline preload="metadata" poster="assets/hero-poster.jpg" aria-hidden="true"><source src="assets/hero.mp4" type="video/mp4"></video>
+<button type="button" id="videoToggle" class="video-toggle">Pause video</button>
 </section>
 <section id="categories" class="categories">
   <div class="section-heading">
@@ -192,7 +194,7 @@
 </section>
 </main>
 <footer class="site-footer">
-  <div><strong>Scentsphere</strong><p>Curated fragrance, delivered thoughtfully.</p></div>
+  <div><img class="footer-logo" src="assets/logo-full.png" alt="Scentsphere Fragrances. Enter the world of fragrance"><p>Curated fragrance, delivered thoughtfully.</p></div>
   <nav aria-label="Footer navigation">
     <a href="#story">About us</a>
     <a href="#catalog">Our collection</a>

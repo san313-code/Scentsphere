@@ -24,7 +24,7 @@ try{
   wishlist=new Set();
 }
 function show(i){cur=i;const s=S[i];
-for(const [k,v] of [["name",s.n],["label",s.n],["mood",s.m],["top",s.t],["heart",s.h],["base",s.b]])$(k).textContent=v;
+for(const [k,v] of [["name",s.n],["mood",s.m],["top",s.t],["heart",s.h],["base",s.b]])$(k).textContent=v;
 $("add").textContent=s.stock===0?`Out of stock · $${s.p}`:`Add 50 ml to bag, $${s.p}`;
 $("add").disabled=s.stock===0;
 document.documentElement.style.setProperty("--tint",s.c);
@@ -54,7 +54,7 @@ $("bag").innerHTML="<h2>Your cart</h2>"+(count
 localStorage.setItem("scentsphere-cart",JSON.stringify(bag));
 }
 S.forEach((s,i)=>{const b=document.createElement("button");b.textContent=s.n;b.onclick=()=>show(i);$("picks").append(b)});
-$("add").onclick=()=>{if(S[cur].stock>0)bag[cur]++;drawBag()};
+$("add").onclick=()=>{if(bag[cur]<S[cur].stock)bag[cur]++;drawBag()};
 $("bag").onclick=e=>{
   if(e.target.id==="checkoutBtn"){
     e.target.textContent="Checkout is available in the full shop";
@@ -111,7 +111,7 @@ function openProductDetails(i){
   const stockClass=s.stock===0?"out":s.stock<=3?"low":"";
   $("productDetails").innerHTML=`<div class="detail-view" style="--detail-tint:${s.c}">
     <div class="detail-art">
-      <div class="mini-bottle" style="--card-liquid:${s.l}"><span>${s.n}</span></div>
+      <img src="assets/${slug(s)}.jpg" alt="${s.n} bottle">
     </div>
     <div class="detail-copy">
       <p class="eyebrow">${s.group} eau de parfum</p>
@@ -178,7 +178,7 @@ function drawCatalog(filter=activeFilter){
     return `<article class="product-card">
       <div class="product-art" style="--card-tint:${s.c};--card-liquid:${s.l}">
         <button class="wishlist-toggle" data-wishlist="${realIndex}" aria-label="${wishlist.has(realIndex)?`Remove ${s.n} from wishlist`:`Add ${s.n} to wishlist`}" aria-pressed="${wishlist.has(realIndex)}">${wishlist.has(realIndex)?"♥":"♡"}</button>
-        <button class="mini-bottle detail-trigger" type="button" data-detail="${realIndex}" aria-label="View ${s.n} details"><span>${s.n}</span></button>
+        <button class="detail-trigger" type="button" data-detail="${realIndex}" aria-label="View ${s.n} details"><img src="assets/${slug(s)}.jpg" srcset="assets/${slug(s)}-450.jpg 450w, assets/${slug(s)}.jpg 900w" sizes="(max-width:500px) 92vw, (max-width:960px) 46vw, 340px" width="900" height="1125" loading="lazy" alt=""><span>View details</span></button>
       </div>
       <div class="product-info">
         <div class="product-meta"><h3><button class="product-name-button" type="button" data-detail="${realIndex}">${s.n}</button></h3><strong>$${s.p}</strong></div>
@@ -260,3 +260,15 @@ $("productGrid").onclick=e=>{
 drawCatalog();
 drawWishlist();
 show(0);drawBag();
+
+function slug(s){return s.n.toLowerCase().replace(/ /g,"-")}
+const video=$("heroVideo"),toggle=$("videoToggle");
+const label=()=>toggle.textContent=video.paused?"Play video":"Pause video";
+video.onplay=video.onpause=label;
+toggle.onclick=()=>video.paused?video.play():video.pause();
+if(matchMedia("(prefers-reduced-motion: reduce)").matches){video.removeAttribute("autoplay");video.pause()}
+label();
+if("IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
+  document.querySelectorAll(".section-heading,.category-grid,.catalog-heading,.review-grid,.story>div,.service-card,.contact-checkout>article").forEach(el=>{el.classList.add("reveal");io.observe(el)});
+}
