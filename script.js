@@ -6,6 +6,14 @@ const S=[
 {n:"Quiet Iris",m:"Powdered petals, pale woods and soft skin.",t:"Pear, violet leaf",h:"Iris, magnolia",b:"Cashmere, vanilla",p:115,c:"#d8d4e2",l:"#77718e",group:"floral"},
 {n:"Velvet Nocturne",m:"Dark amber for the hours after midnight.",t:"Cardamom, orange peel",h:"Incense, tobacco",b:"Amber, labdanum",p:135,c:"#d3c1a7",l:"#7d4c32",group:"warm"}];
 const $=id=>document.getElementById(id),bag=S.map(()=>0);let cur=0;
+try{
+  const savedBag=JSON.parse(localStorage.getItem("ondine-cart"));
+  if(Array.isArray(savedBag)&&savedBag.length===S.length){
+    savedBag.forEach((quantity,i)=>{
+      bag[i]=Number.isInteger(quantity)&&quantity>0?quantity:0;
+    });
+  }
+}catch{}
 let activeFilter="all";
 let activePrice="all";
 let activeSort="featured";
@@ -23,12 +31,54 @@ document.documentElement.style.setProperty("--liquid",s.l);
 [...$("picks").children].forEach((b,j)=>b.setAttribute("aria-pressed",j==i))}
 function drawBag(){
 const count=bag.reduce((a,b)=>a+b,0),total=bag.reduce((a,q,i)=>a+q*S[i].p,0);
-$("bagBtn").textContent=`Bag (${count})`;
-$("bag").innerHTML="<h2>Your bag</h2>"+(count?bag.map((q,i)=>q?`<p>${S[i].n} × ${q}, $${q*S[i].p} <button data-i="${i}">Remove one</button></p>`:"").join("")+`<p><strong>Total $${total}</strong></p>`:"<p>Your bag is empty. Choose a scent below.</p>")}
+$("bagBtn").textContent=`Cart (${count})`;
+$("bag").innerHTML="<h2>Your cart</h2>"+(count
+  ?`<div class="cart-items">${bag.map((q,i)=>q?`<div class="cart-item">
+      <div class="cart-item-info"><strong>${S[i].n}</strong><small>50 ml · $${S[i].p}</small></div>
+      <div class="quantity-control" aria-label="Quantity for ${S[i].n}">
+        <button type="button" data-cart-action="decrease" data-i="${i}" aria-label="Decrease ${S[i].n} quantity">&minus;</button>
+        <span>${q}</span>
+        <button type="button" data-cart-action="increase" data-i="${i}" aria-label="Increase ${S[i].n} quantity">&plus;</button>
+      </div>
+      <strong class="cart-line-total">$${q*S[i].p}</strong>
+      <button class="cart-remove" type="button" data-cart-action="remove" data-i="${i}">Remove</button>
+    </div>`:"").join("")}</div>
+    <div class="cart-summary">
+      <div><span>Subtotal</span><strong>$${total}</strong></div>
+      <div><span>Shipping</span><strong>Calculated at checkout</strong></div>
+      <button class="checkout-button" type="button" id="checkoutBtn">Continue to checkout</button>
+      <button class="clear-cart" type="button" data-cart-action="clear">Clear cart</button>
+    </div>`
+  :"<p>Your cart is empty. Explore the collection to find your fragrance.</p>");
+localStorage.setItem("ondine-cart",JSON.stringify(bag));
+}
 S.forEach((s,i)=>{const b=document.createElement("button");b.textContent=s.n;b.onclick=()=>show(i);$("picks").append(b)});
 $("add").onclick=()=>{bag[cur]++;drawBag()};
-$("bag").onclick=e=>{const i=e.target.dataset.i;if(i!==undefined){bag[i]--;drawBag()}};
-$("bagBtn").onclick=()=>{const b=$("bag");b.hidden=!b.hidden;$("bagBtn").setAttribute("aria-expanded",!b.hidden)};
+$("bag").onclick=e=>{
+  if(e.target.id==="checkoutBtn"){
+    e.target.textContent="Checkout is available in the full shop";
+    e.target.disabled=true;
+    return;
+  }
+  if(e.target.dataset.cartAction==="clear"){
+    bag.fill(0);
+    drawBag();
+    return;
+  }
+  const i=Number(e.target.dataset.i);
+  if(e.target.dataset.i===undefined)return;
+  if(e.target.dataset.cartAction==="increase")bag[i]++;
+  if(e.target.dataset.cartAction==="decrease")bag[i]=Math.max(0,bag[i]-1);
+  if(e.target.dataset.cartAction==="remove")bag[i]=0;
+  if(e.target.dataset.cartAction==="clear")bag.fill(0);
+  drawBag();
+};
+$("bagBtn").onclick=()=>{
+  const b=$("bag");
+  b.hidden=!b.hidden;
+  $("bagBtn").setAttribute("aria-expanded",!b.hidden);
+  if(!b.hidden)$("wishlist").hidden=true,$("wishlistBtn").setAttribute("aria-expanded","false");
+};
 
 function drawWishlist(){
   $("wishlistBtn").textContent=`Wishlist (${wishlist.size})`;
@@ -41,6 +91,7 @@ $("wishlistBtn").onclick=()=>{
   const panel=$("wishlist");
   panel.hidden=!panel.hidden;
   $("wishlistBtn").setAttribute("aria-expanded",!panel.hidden);
+  if(!panel.hidden)$("bag").hidden=true,$("bagBtn").setAttribute("aria-expanded","false");
 };
 $("wishlist").onclick=e=>{
   if(!e.target.matches("[data-remove-wishlist]"))return;
