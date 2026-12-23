@@ -63,6 +63,18 @@ $("clearSearch").onclick=()=>{
   $("searchInput").focus();
   drawCatalog();
 };
+document.querySelectorAll("[data-category]").forEach(card=>{
+  card.onclick=()=>{
+    const filter=card.dataset.category;
+    document.querySelectorAll(".filter").forEach(button=>{
+      const active=button.dataset.filter===filter;
+      button.classList.toggle("active",active);
+      button.setAttribute("aria-pressed",active);
+    });
+    drawCatalog(filter);
+    $("catalog").scrollIntoView({behavior:"smooth"});
+  };
+});
 $("productGrid").onclick=e=>{
   if(e.target.matches("[data-add]")){bag[Number(e.target.dataset.add)]++;drawBag()}
 };

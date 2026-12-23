@@ -27,6 +27,25 @@ dt{font-weight:600}dd{margin:0}
 .story p{margin:0 0 1rem;max-width:34rem}
 footer{border-top:1px solid;font-size:.9rem}
 
+.categories{padding-block:5rem 1rem}
+.section-heading{display:flex;justify-content:space-between;align-items:end;margin-bottom:2rem}
+.section-heading h2{margin:0}
+.category-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}
+.category-card{min-height:18rem;border:1px solid color-mix(in srgb,var(--ink) 18%,transparent);padding:1.25rem;text-align:left;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;position:relative;transition:transform .25s ease}
+.category-card::after{content:"";position:absolute;width:15rem;height:15rem;border-radius:50%;right:-7rem;bottom:-8rem;opacity:.55;transition:transform .25s ease}
+.category-card.fresh{background:#c9d9d3}
+.category-card.fresh::after{background:#7fa69a}
+.category-card.floral{background:#dccbd9}
+.category-card.floral::after{background:#a9849d}
+.category-card.warm{background:#e6c3bd}
+.category-card.warm::after{background:#ad6268}
+.category-card:hover{transform:translateY(-.35rem)}
+.category-card:hover::after{transform:scale(1.12)}
+.category-number{align-self:flex-end;font-size:.75rem;letter-spacing:.12em}
+.category-copy{display:flex;flex-direction:column;gap:.35rem;z-index:1}
+.category-copy strong{font:400 2.5rem "Bodoni Moda",serif}
+.category-copy small{max-width:12rem;font-size:.8rem;line-height:1.4}
+
 .catalog{padding-block:5rem}
 .catalog-heading{display:flex;justify-content:space-between;align-items:end;gap:2rem;margin-bottom:2rem}
 .eyebrow{margin:0 0 .5rem;font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
@@ -71,6 +90,8 @@ footer{border-top:1px solid;font-size:.9rem}
   .product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .catalog-heading{align-items:start;flex-direction:column}
   .catalog-search{width:100%}
+  .category-grid{grid-template-columns:1fr}
+  .category-card{min-height:14rem}
 }
 @media(max-width:500px){
   header,section,footer{padding-inline:1rem}
