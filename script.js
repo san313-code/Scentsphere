@@ -1,10 +1,10 @@
 const S=[
-{n:"Tidewater",m:"Cool and clean, like linen dried beside the sea.",d:"A bright eau de parfum for slow mornings and open windows.",t:"Bergamot, sea salt",h:"Sage, iris",b:"Driftwood, white musk",p:95,c:"#c9d9d3",l:"#5f8f84",group:"fresh",lasting:"6-8 hours"},
-{n:"Fig Hour",m:"Green and milky, a late afternoon under the tree.",d:"A soft, leafy fragrance with a creamy heart and warm woody finish.",t:"Fig leaf, mandarin",h:"Fig fruit, violet",b:"Sandalwood, tonka",p:110,c:"#dccbd9",l:"#7d4f74",group:"floral",lasting:"7-9 hours"},
-{n:"Ember Rose",m:"Warm and smoky, made for evenings.",d:"Damask rose meets glowing spice and resin in a deep evening perfume.",t:"Pink pepper, plum",h:"Damask rose, clove",b:"Oud, amber",p:125,c:"#e6c3bd",l:"#9c3848",group:"warm",lasting:"8-10 hours"},
-{n:"Green Room",m:"A quiet garden after the morning rain.",d:"Herbal and fresh, with crisp leaves and the calm of wet earth.",t:"Cucumber, basil",h:"Neroli, tomato leaf",b:"Oak moss, cedar",p:105,c:"#bfcfb9",l:"#547151",group:"fresh",lasting:"6-8 hours"},
-{n:"Quiet Iris",m:"Powdered petals, pale woods and soft skin.",d:"An intimate floral with pear brightness and a cashmere-soft base.",t:"Pear, violet leaf",h:"Iris, magnolia",b:"Cashmere, vanilla",p:115,c:"#d8d4e2",l:"#77718e",group:"floral",lasting:"7-9 hours"},
-{n:"Velvet Nocturne",m:"Dark amber for the hours after midnight.",d:"A rich, enveloping blend of spice, incense and polished amber.",t:"Cardamom, orange peel",h:"Incense, tobacco",b:"Amber, labdanum",p:135,c:"#d3c1a7",l:"#7d4c32",group:"warm",lasting:"9-11 hours"}];
+{n:"Tidewater",m:"Cool and clean, like linen dried beside the sea.",d:"A bright eau de parfum for slow mornings and open windows.",t:"Bergamot, sea salt",h:"Sage, iris",b:"Driftwood, white musk",p:95,c:"#c9d9d3",l:"#5f8f84",group:"fresh",lasting:"6-8 hours",stock:12},
+{n:"Fig Hour",m:"Green and milky, a late afternoon under the tree.",d:"A soft, leafy fragrance with a creamy heart and warm woody finish.",t:"Fig leaf, mandarin",h:"Fig fruit, violet",b:"Sandalwood, tonka",p:110,c:"#dccbd9",l:"#7d4f74",group:"floral",lasting:"7-9 hours",stock:3},
+{n:"Ember Rose",m:"Warm and smoky, made for evenings.",d:"Damask rose meets glowing spice and resin in a deep evening perfume.",t:"Pink pepper, plum",h:"Damask rose, clove",b:"Oud, amber",p:125,c:"#e6c3bd",l:"#9c3848",group:"warm",lasting:"8-10 hours",stock:8},
+{n:"Green Room",m:"A quiet garden after the morning rain.",d:"Herbal and fresh, with crisp leaves and the calm of wet earth.",t:"Cucumber, basil",h:"Neroli, tomato leaf",b:"Oak moss, cedar",p:105,c:"#bfcfb9",l:"#547151",group:"fresh",lasting:"6-8 hours",stock:0},
+{n:"Quiet Iris",m:"Powdered petals, pale woods and soft skin.",d:"An intimate floral with pear brightness and a cashmere-soft base.",t:"Pear, violet leaf",h:"Iris, magnolia",b:"Cashmere, vanilla",p:115,c:"#d8d4e2",l:"#77718e",group:"floral",lasting:"7-9 hours",stock:6},
+{n:"Velvet Nocturne",m:"Dark amber for the hours after midnight.",d:"A rich, enveloping blend of spice, incense and polished amber.",t:"Cardamom, orange peel",h:"Incense, tobacco",b:"Amber, labdanum",p:135,c:"#d3c1a7",l:"#7d4c32",group:"warm",lasting:"9-11 hours",stock:2}];
 const $=id=>document.getElementById(id),bag=S.map(()=>0);let cur=0;
 try{
   const savedBag=JSON.parse(localStorage.getItem("ondine-cart"));
@@ -25,7 +25,8 @@ try{
 }
 function show(i){cur=i;const s=S[i];
 for(const [k,v] of [["name",s.n],["label",s.n],["mood",s.m],["top",s.t],["heart",s.h],["base",s.b]])$(k).textContent=v;
-$("add").textContent=`Add 50 ml to bag, $${s.p}`;
+$("add").textContent=s.stock===0?`Out of stock · $${s.p}`:`Add 50 ml to bag, $${s.p}`;
+$("add").disabled=s.stock===0;
 document.documentElement.style.setProperty("--tint",s.c);
 document.documentElement.style.setProperty("--liquid",s.l);
 [...$("picks").children].forEach((b,j)=>b.setAttribute("aria-pressed",j==i))}
@@ -53,7 +54,7 @@ $("bag").innerHTML="<h2>Your cart</h2>"+(count
 localStorage.setItem("ondine-cart",JSON.stringify(bag));
 }
 S.forEach((s,i)=>{const b=document.createElement("button");b.textContent=s.n;b.onclick=()=>show(i);$("picks").append(b)});
-$("add").onclick=()=>{bag[cur]++;drawBag()};
+$("add").onclick=()=>{if(S[cur].stock>0)bag[cur]++;drawBag()};
 $("bag").onclick=e=>{
   if(e.target.id==="checkoutBtn"){
     e.target.textContent="Checkout is available in the full shop";
@@ -67,7 +68,9 @@ $("bag").onclick=e=>{
   }
   const i=Number(e.target.dataset.i);
   if(e.target.dataset.i===undefined)return;
-  if(e.target.dataset.cartAction==="increase")bag[i]++;
+  if(e.target.dataset.cartAction==="increase"){
+    if(bag[i]<S[i].stock)bag[i]++;
+  }
   if(e.target.dataset.cartAction==="decrease")bag[i]=Math.max(0,bag[i]-1);
   if(e.target.dataset.cartAction==="remove")bag[i]=0;
   if(e.target.dataset.cartAction==="clear")bag.fill(0);
@@ -104,6 +107,8 @@ $("wishlist").onclick=e=>{
 
 function openProductDetails(i){
   const s=S[i];
+  const stockLabel=s.stock===0?"Out of stock":s.stock<=3?`Only ${s.stock} left in stock`:"In stock";
+  const stockClass=s.stock===0?"out":s.stock<=3?"low":"";
   $("productDetails").innerHTML=`<div class="detail-view" style="--detail-tint:${s.c}">
     <div class="detail-art">
       <div class="mini-bottle" style="--card-liquid:${s.l}"><span>${s.n}</span></div>
@@ -122,8 +127,9 @@ function openProductDetails(i){
         <span><small>Wear</small>${s.lasting}</span>
         <span><small>Price</small>$${s.p}</span>
       </div>
+      <p class="stock-status ${stockClass}"><span aria-hidden="true"></span>${stockLabel}</p>
       <div class="detail-actions">
-        <button class="detail-add" type="button" data-detail-add="${i}">Add to cart</button>
+        <button class="detail-add" type="button" data-detail-add="${i}" ${s.stock===0?"disabled":""}>${s.stock===0?"Out of stock":"Add to cart"}</button>
         <button class="detail-wishlist" type="button" data-detail-wishlist="${i}" aria-label="${wishlist.has(i)?`Remove ${s.n} from wishlist`:`Add ${s.n} to wishlist`}">${wishlist.has(i)?"♥":"♡"}</button>
       </div>
     </div>
@@ -135,8 +141,8 @@ $("dialogClose").onclick=()=>$("productDialog").close();
 $("productDialog").onclick=e=>{
   if(e.target===e.currentTarget)$("productDialog").close();
   if(e.target.matches("[data-detail-add]")){
-    bag[Number(e.target.dataset.detailAdd)]++;
-    drawBag();
+    const i=Number(e.target.dataset.detailAdd);
+    if(S[i].stock>0&&bag[i]<S[i].stock){bag[i]++;drawBag()}
   }
   if(e.target.matches("[data-detail-wishlist]")){
     const i=Number(e.target.dataset.detailWishlist);
@@ -167,6 +173,8 @@ function drawCatalog(filter=activeFilter){
   $("resultCount").textContent=`${matches.length} ${matches.length===1?"fragrance":"fragrances"}`;
   $("productGrid").innerHTML=matches.length?matches.map(s=>{
     const realIndex=S.indexOf(s);
+    const stockClass=s.stock===0?"out":s.stock<=3?"low":"";
+    const stockLabel=s.stock===0?"Out of stock":s.stock<=3?`Only ${s.stock} left`:"In stock";
     return `<article class="product-card">
       <div class="product-art" style="--card-tint:${s.c};--card-liquid:${s.l}">
         <button class="wishlist-toggle" data-wishlist="${realIndex}" aria-label="${wishlist.has(realIndex)?`Remove ${s.n} from wishlist`:`Add ${s.n} to wishlist`}" aria-pressed="${wishlist.has(realIndex)}">${wishlist.has(realIndex)?"♥":"♡"}</button>
@@ -175,7 +183,8 @@ function drawCatalog(filter=activeFilter){
       <div class="product-info">
         <div class="product-meta"><h3><button class="product-name-button" type="button" data-detail="${realIndex}">${s.n}</button></h3><strong>$${s.p}</strong></div>
         <p class="product-notes">${s.t} · ${s.h} · ${s.b}</p>
-        <button class="card-add" data-add="${realIndex}">Add 50 ml to bag</button>
+        <p class="stock-status ${stockClass}"><span aria-hidden="true"></span>${stockLabel}</p>
+        <button class="card-add" data-add="${realIndex}" ${s.stock===0?"disabled":""}>${s.stock===0?"Unavailable":"Add 50 ml to bag"}</button>
       </div>
     </article>`;
   }).join(""):`<div class="no-results"><strong>No fragrances found</strong><p>Try another name or scent note.</p></div>`;
@@ -235,7 +244,10 @@ $("productGrid").onclick=e=>{
   if(e.target.closest("[data-detail]")){
     openProductDetails(Number(e.target.closest("[data-detail]").dataset.detail));
   }
-  if(e.target.matches("[data-add]")){bag[Number(e.target.dataset.add)]++;drawBag()}
+  if(e.target.matches("[data-add]")){
+    const i=Number(e.target.dataset.add);
+    if(S[i].stock>0&&bag[i]<S[i].stock){bag[i]++;drawBag()}
+  }
   if(e.target.matches("[data-wishlist]")){
     const i=Number(e.target.dataset.wishlist);
     wishlist.has(i)?wishlist.delete(i):wishlist.add(i);

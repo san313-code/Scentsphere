@@ -83,6 +83,11 @@ footer{border-top:1px solid;font-size:.9rem}
 .product-notes{min-height:3.2rem;margin:.55rem 0 1.15rem;font-size:.88rem;opacity:.75}
 .card-add{width:100%;border:1px solid var(--ink);padding:.65rem}
 .card-add:hover,.buy:hover{background:var(--bg);color:var(--ink)}
+.card-add:disabled,.detail-add:disabled{opacity:.55;cursor:not-allowed}
+.stock-status{display:flex;align-items:center;gap:.45rem;margin:.55rem 0;font-size:.78rem;font-weight:600}
+.stock-status span{width:.48rem;height:.48rem;border-radius:50%;background:#4f785a}
+.stock-status.low{color:#8a5b24}.stock-status.low span{background:#a87940}
+.stock-status.out{color:#8a4242}.stock-status.out span{background:#9b5555}
 .product-name-button{border:0;padding:0;text-align:left;font:400 1.55rem "Bodoni Moda",serif}
 .product-name-button:hover{text-decoration:underline;text-underline-offset:.25rem}
 .detail-view{display:grid;grid-template-columns:minmax(15rem,.85fr) 1fr;min-height:32rem}
