@@ -3,32 +3,209 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ondine Parfums</title>
-<meta name="claude:search" content="A one-page website for a fictional perfume house called Ondine. Visitors choose between three fragrances, see their scent notes and add bottles to a bag. Each fragrance recolors the page around a drawn bottle.">
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<title>Scentsphere</title>
+<meta name="claude:search" content="A one-page perfume store called Scentsphere. Visitors browse fragrances, filter the collection, save favorites, read reviews and add bottles to a shopping cart.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/favicon.png" type="image/png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><div class="logo">Ondine</div><button id="bagBtn" aria-expanded="false">Bag (0)</button></header>
+<header>
+  <a class="logo" href="#"><img src="assets/logo.png" alt="Scentsphere Fragrances"></a>
+  <nav aria-label="Main navigation">
+    <a href="#categories">Categories</a>
+    <a href="#catalog">Fragrances</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#delivery">Delivery</a>
+    <a href="#contact">Contact</a>
+    <a href="#story">Our story</a>
+  </nav>
+  <div class="header-actions">
+    <button id="wishlistBtn" aria-expanded="false">Wishlist (0)</button>
+    <button id="bagBtn" aria-expanded="false">Cart (0)</button>
+  </div>
+</header>
+<section id="wishlist" hidden aria-live="polite"></section>
 <section id="bag" hidden aria-live="polite"></section>
 <main>
 <section class="hero">
-<div>
+<div class="hero-copy">
 <h1 id="name"></h1>
 <p id="mood"></p>
 <div class="picks" id="picks"></div>
 <dl><dt>Top</dt><dd id="top"></dd><dt>Heart</dt><dd id="heart"></dd><dt>Base</dt><dd id="base"></dd></dl>
 <button class="buy" id="add"></button>
 </div>
-<div class="stage" aria-hidden="true"><div class="cap"></div><div class="neck"></div><div class="bottle"><span id="label"></span></div></div>
+<video id="heroVideo" autoplay muted loop playsinline preload="metadata" poster="assets/hero-poster.jpg" aria-hidden="true"><source src="assets/hero.mp4" type="video/mp4"></video>
+<button type="button" id="videoToggle" class="video-toggle">Pause video</button>
 </section>
-<section class="story">
-<h2>Made slowly, in small batches</h2>
-<div><p>Each Ondine fragrance is an eau de parfum, blended by hand and rested for six weeks before bottling.</p>
-<p>Spray once on the wrist and give it an hour. The top notes fade first, and what stays is the scent you will live with.</p></div>
+<section id="categories" class="categories">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">Shop by mood</p>
+      <h2>Explore categories</h2>
+    </div>
+  </div>
+  <div class="category-grid">
+    <button class="category-card fresh" data-category="fresh" aria-label="Browse fresh fragrances">
+      <span class="category-number">01</span>
+      <span class="category-copy">
+        <strong>Fresh</strong>
+        <small>Citrus, herbs and green botanicals</small>
+      </span>
+    </button>
+    <button class="category-card floral" data-category="floral" aria-label="Browse floral fragrances">
+      <span class="category-number">02</span>
+      <span class="category-copy">
+        <strong>Floral</strong>
+        <small>Soft petals, fruit and airy woods</small>
+      </span>
+    </button>
+    <button class="category-card warm" data-category="warm" aria-label="Browse warm fragrances">
+      <span class="category-number">03</span>
+      <span class="category-copy">
+        <strong>Warm</strong>
+        <small>Amber, spice, smoke and resin</small>
+      </span>
+    </button>
+  </div>
+</section>
+<section id="catalog" class="catalog">
+  <div class="catalog-heading">
+    <div>
+      <p class="eyebrow">The collection</p>
+      <h2>Find your signature</h2>
+    </div>
+    <form class="catalog-search" id="catalogSearch" role="search">
+      <label for="searchInput">Search fragrances</label>
+      <input id="searchInput" type="search" placeholder="Name or scent note" autocomplete="off">
+      <button id="clearSearch" type="button" aria-label="Clear search" hidden>&times;</button>
+    </form>
+  </div>
+  <div class="catalog-toolbar">
+    <div class="filters" id="filters" aria-label="Filter fragrances">
+      <button class="filter active" data-filter="all" aria-pressed="true">All</button>
+      <button class="filter" data-filter="fresh" aria-pressed="false">Fresh</button>
+      <button class="filter" data-filter="floral" aria-pressed="false">Floral</button>
+      <button class="filter" data-filter="warm" aria-pressed="false">Warm</button>
+    </div>
+    <p class="result-count" id="resultCount" aria-live="polite"></p>
+  </div>
+  <div class="catalog-options" aria-label="Additional fragrance filters">
+    <label>
+      Price
+      <select id="priceFilter">
+        <option value="all">All prices</option>
+        <option value="under110">Under $110</option>
+        <option value="110to125">$110 - $125</option>
+        <option value="over125">Over $125</option>
+      </select>
+    </label>
+    <label>
+      Sort
+      <select id="sortFilter">
+        <option value="featured">Featured</option>
+        <option value="name">Name A-Z</option>
+        <option value="price-low">Price: low to high</option>
+        <option value="price-high">Price: high to low</option>
+      </select>
+    </label>
+    <button id="resetFilters" type="button">Reset filters</button>
+  </div>
+  <div class="product-grid" id="productGrid"></div>
+</section>
+<section class="reviews" id="reviews">
+  <div class="reviews-heading">
+    <div>
+      <p class="eyebrow">From the community</p>
+      <h2>What customers are saying</h2>
+    </div>
+    <div class="rating-summary" aria-label="Rated 4.9 out of 5">
+      <strong>4.9</strong>
+      <div>
+        <span class="stars" aria-hidden="true">★★★★★</span>
+        <small>Customer reviews</small>
+      </div>
+    </div>
+  </div>
+  <div class="review-grid">
+    <article class="review-card">
+      <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+      <blockquote>“Tidewater feels expensive without trying too hard. It is fresh in the morning and settles beautifully through the day.”</blockquote>
+      <footer class="review-author"><strong>Lerato M.</strong><span>Tidewater · Customer review</span></footer>
+    </article>
+    <article class="review-card">
+      <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+      <blockquote>“Ember Rose surprised me. The rose is warm and elegant, then the amber becomes the scent that stays close to the skin.”</blockquote>
+      <footer class="review-author"><strong>Thando K.</strong><span>Ember Rose · Customer review</span></footer>
+    </article>
+    <article class="review-card">
+      <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+      <blockquote>“Quiet Iris is subtle and beautifully made. I receive compliments because it feels personal rather than overpowering.”</blockquote>
+      <footer class="review-author"><strong>Amara S.</strong><span>Quiet Iris · Customer review</span></footer>
+    </article>
+  </div>
+</section>
+<section class="story" id="story">
+<div>
+  <p class="eyebrow">About us</p>
+  <h2>Made slowly, in small batches</h2>
+</div>
+<div>
+  <p>Each Scentsphere fragrance is an eau de parfum, blended by hand and rested for six weeks before bottling.</p>
+  <p>We source from respected fragrance houses and choose scents for their character, quality and lasting wear. Every bottle is selected to offer a distinctive, considered alternative to mainstream perfumery.</p>
+</div>
+</section>
+<section class="service-grid" id="delivery">
+  <article class="service-card">
+    <p class="eyebrow">Delivery information</p>
+    <h2>Carefully packed, delivered reliably</h2>
+    <dl class="delivery-details">
+      <dt>Areas</dt><dd>South Africa nationwide</dd>
+      <dt>Processing</dt><dd>1-2 working days</dd>
+      <dt>Delivery</dt><dd>2-5 working days after dispatch</dd>
+      <dt>Fees</dt><dd>Calculated by area and order size at checkout</dd>
+    </dl>
+  </article>
+  <article class="service-card">
+    <p class="eyebrow">Personal delivery</p>
+    <h2>Hand delivered with care</h2>
+    <p>Orders are arranged directly with you for delivery details, timing and handover.</p>
+    <a class="service-link" href="#contact">Arrange delivery</a>
+  </article>
+</section>
+<section class="contact-checkout" id="contact">
+  <article class="contact-panel">
+    <p class="eyebrow">Contact us</p>
+    <h2>We are here to help</h2>
+    <p>Questions about a scent, stock or an existing order?</p>
+    <div class="contact-links">
+      <a href="https://wa.me/?text=Hello%20Scentsphere%2C%20I%20need%20help%20with%20my%20order." target="_blank" rel="noopener">WhatsApp</a>
+      <a href="mailto:hello@scentsphere.co.za">Email</a>
+      <a href="#" aria-label="Instagram">Instagram</a>
+    </div>
+  </article>
+  <article class="checkout-panel">
+    <p class="eyebrow">Secure checkout</p>
+    <h2>Protected payments, coming soon</h2>
+    <p>Online checkout will support a verified payment provider when it is enabled for the store.</p>
+    <div class="checkout-badges"><span>Encrypted checkout</span><span>Payment protection</span></div>
+  </article>
 </section>
 </main>
-<footer>Ondine is a demonstration shop. No payments are taken.</footer>
+<footer class="site-footer">
+  <div><img class="footer-logo" src="assets/logo-full.png" alt="Scentsphere Fragrances. Enter the world of fragrance"><p>Curated fragrance, delivered thoughtfully.</p></div>
+  <nav aria-label="Footer navigation">
+    <a href="#story">About us</a>
+    <a href="#catalog">Our collection</a>
+    <a href="#delivery">Delivery</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</footer>
+<dialog id="productDialog" class="product-dialog" aria-labelledby="detailName">
+  <button class="dialog-close" id="dialogClose" type="button" aria-label="Close product details">&times;</button>
+  <div id="productDetails"></div>
+</dialog>
 <script src="script.js"></script>
 </body>
 </html>
