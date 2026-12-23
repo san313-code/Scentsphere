@@ -31,6 +31,14 @@ footer{border-top:1px solid;font-size:.9rem}
 .catalog-heading{display:flex;justify-content:space-between;align-items:end;gap:2rem;margin-bottom:2rem}
 .eyebrow{margin:0 0 .5rem;font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
 .catalog-heading h2{margin:0}
+.catalog-search{position:relative;display:flex;align-items:center;width:min(18rem,100%)}
+.catalog-search label{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.catalog-search input{width:100%;height:3rem;border:1px solid color-mix(in srgb,var(--ink) 35%,transparent);border-radius:0;background:transparent;color:var(--ink);font:400 1rem Figtree,system-ui,sans-serif;padding:.7rem 2.8rem .7rem 1rem}
+.catalog-search input::placeholder{color:color-mix(in srgb,var(--ink) 55%,transparent)}
+.catalog-search input:focus{outline:2px solid var(--ink);outline-offset:2px}
+.catalog-search button{position:absolute;right:.45rem;border:0;font-size:1.25rem;padding:.3rem .55rem}
+.catalog-toolbar{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1.25rem}
+.result-count{margin:0;font-size:.82rem;opacity:.65}
 .filters{display:flex;gap:.45rem}
 .filter{border:0;border-bottom:1px solid transparent;padding:.45rem .2rem}
 .filter.active{border-bottom-color:var(--ink)}
@@ -49,6 +57,8 @@ footer{border-top:1px solid;font-size:.9rem}
 .product-notes{min-height:3.2rem;margin:.55rem 0 1.15rem;font-size:.88rem;opacity:.75}
 .card-add{width:100%;border:1px solid var(--ink);padding:.65rem}
 .card-add:hover,.buy:hover{background:var(--bg);color:var(--ink)}
+.no-results{grid-column:1/-1;border:1px solid color-mix(in srgb,var(--ink) 18%,transparent);padding:3rem 1.25rem;text-align:center}
+.no-results p{margin:.25rem 0 0;opacity:.65}
 
 #bag{border-bottom:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}
 #bag h2{margin:.25rem 0 1rem}
@@ -60,6 +70,7 @@ footer{border-top:1px solid;font-size:.9rem}
   header nav{order:3;width:100%;justify-content:center;border-top:1px solid color-mix(in srgb,var(--ink) 15%,transparent);padding-top:.8rem}
   .product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .catalog-heading{align-items:start;flex-direction:column}
+  .catalog-search{width:100%}
 }
 @media(max-width:500px){
   header,section,footer{padding-inline:1rem}
@@ -69,5 +80,7 @@ footer{border-top:1px solid;font-size:.9rem}
   .product-grid{grid-template-columns:1fr}
   .product-art{height:20rem}
   .filters{width:100%;justify-content:space-between}
+  .catalog-toolbar{align-items:flex-start;flex-direction:column}
+  .result-count{align-self:flex-end}
   #bag p{align-items:flex-start}
 }

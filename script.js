@@ -6,6 +6,7 @@ const S=[
 {n:"Quiet Iris",m:"Powdered petals, pale woods and soft skin.",t:"Pear, violet leaf",h:"Iris, magnolia",b:"Cashmere, vanilla",p:115,c:"#d8d4e2",l:"#77718e",group:"floral"},
 {n:"Velvet Nocturne",m:"Dark amber for the hours after midnight.",t:"Cardamom, orange peel",h:"Incense, tobacco",b:"Amber, labdanum",p:135,c:"#d3c1a7",l:"#7d4c32",group:"warm"}];
 const $=id=>document.getElementById(id),bag=S.map(()=>0);let cur=0;
+let activeFilter="all";
 function show(i){cur=i;const s=S[i];
 for(const [k,v] of [["name",s.n],["label",s.n],["mood",s.m],["top",s.t],["heart",s.h],["base",s.b]])$(k).textContent=v;
 $("add").textContent=`Add 50 ml to bag, $${s.p}`;
@@ -21,8 +22,17 @@ $("add").onclick=()=>{bag[cur]++;drawBag()};
 $("bag").onclick=e=>{const i=e.target.dataset.i;if(i!==undefined){bag[i]--;drawBag()}};
 $("bagBtn").onclick=()=>{const b=$("bag");b.hidden=!b.hidden;$("bagBtn").setAttribute("aria-expanded",!b.hidden)};
 
-function drawCatalog(filter="all"){
-  $("productGrid").innerHTML=S.filter(s=>filter==="all"||s.group===filter).map((s,i)=>{
+function drawCatalog(filter=activeFilter){
+  activeFilter=filter;
+  const query=$("searchInput").value.trim().toLowerCase();
+  const matches=S.filter(s=>{
+    const inFilter=filter==="all"||s.group===filter;
+    const searchable=[s.n,s.m,s.t,s.h,s.b,s.group].join(" ").toLowerCase();
+    return inFilter&&searchable.includes(query);
+  });
+  $("clearSearch").hidden=query.length===0;
+  $("resultCount").textContent=`${matches.length} ${matches.length===1?"fragrance":"fragrances"}`;
+  $("productGrid").innerHTML=matches.length?matches.map(s=>{
     const realIndex=S.indexOf(s);
     return `<article class="product-card">
       <div class="product-art" style="--card-tint:${s.c};--card-liquid:${s.l}">
@@ -34,7 +44,7 @@ function drawCatalog(filter="all"){
         <button class="card-add" data-add="${realIndex}">Add 50 ml to bag</button>
       </div>
     </article>`;
-  }).join("");
+  }).join(""):`<div class="no-results"><strong>No fragrances found</strong><p>Try another name or scent note.</p></div>`;
 }
 
 $("filters").onclick=e=>{
@@ -45,6 +55,13 @@ $("filters").onclick=e=>{
     b.setAttribute("aria-pressed",active);
   });
   drawCatalog(e.target.dataset.filter);
+};
+$("catalogSearch").onsubmit=e=>e.preventDefault();
+$("searchInput").oninput=()=>drawCatalog();
+$("clearSearch").onclick=()=>{
+  $("searchInput").value="";
+  $("searchInput").focus();
+  drawCatalog();
 };
 $("productGrid").onclick=e=>{
   if(e.target.matches("[data-add]")){bag[Number(e.target.dataset.add)]++;drawBag()}
