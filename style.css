@@ -1,0 +1,26 @@
+:root{box-sizing:border-box;color-scheme:light;--bg:#eef1ef;--ink:#17262b;--tint:#c9d9d3;--liquid:#5f8f84;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#121d21;--ink:#e6eeeb}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#121d21;--ink:#e6eeeb}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Figtree,system-ui,sans-serif}
+header,section,footer{max-width:68rem;margin:auto;padding:1.25rem}
+header{display:flex;justify-content:space-between;align-items:center}
+h1,h2,.logo{font-family:"Bodoni Moda",Didot,serif;font-weight:400;line-height:1.1}
+.logo{font-size:1.6rem}
+h1{font-size:clamp(3rem,9vw,6.5rem);margin:0 0 1rem}
+h2{font-size:2.2rem;margin:0 0 1rem}
+button{font:600 1rem Figtree,system-ui,sans-serif;color:var(--ink);background:none;border:1px solid var(--ink);padding:.7rem 1.2rem;cursor:pointer}
+button[aria-pressed=true],.buy{background:var(--ink);color:var(--bg)}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));gap:2rem;align-items:center}
+.stage{height:30rem;background:var(--tint);border-radius:20rem 20rem 0 0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding-bottom:3rem;transition:background .4s}
+.cap{width:4.5rem;height:4rem;background:#17262b}
+.neck{width:2.5rem;height:1rem;background:#b8a675}
+.bottle{width:12rem;height:15rem;border:6px solid #ffffffb0;border-radius:2rem 2rem .6rem .6rem;background:linear-gradient(#ffffff55 22%,var(--liquid) 22%);display:grid;place-items:center}
+.bottle span{background:#fff;color:#17262b;padding:.5rem 1rem;font:1.2rem "Bodoni Moda",serif}
+.picks{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.5rem 0}
+dl{display:grid;grid-template-columns:5rem 1fr;gap:.4rem;border-top:1px solid;padding-top:1rem}
+dt{font-weight:600}dd{margin:0}
+.story{padding-block:4rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));gap:2rem}
+.story p{margin:0 0 1rem;max-width:34rem}
+footer{border-top:1px solid;font-size:.9rem}
