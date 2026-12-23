@@ -107,6 +107,21 @@ footer{border-top:1px solid;font-size:.9rem}
 .no-results{grid-column:1/-1;border:1px solid color-mix(in srgb,var(--ink) 18%,transparent);padding:3rem 1.25rem;text-align:center}
 .no-results p{margin:.25rem 0 0;opacity:.65}
 
+.reviews{padding-block:5rem}
+.reviews-heading{display:flex;justify-content:space-between;align-items:end;gap:2rem;margin-bottom:2rem}
+.reviews-heading h2{margin:0}
+.rating-summary{display:flex;align-items:center;gap:.75rem}
+.rating-summary>strong{font:400 3rem "Bodoni Moda",serif;line-height:1}
+.rating-summary div{display:flex;flex-direction:column}
+.stars,.review-stars{letter-spacing:.12em}
+.rating-summary small{font-size:.75rem;opacity:.65}
+.review-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}
+.review-card{display:flex;min-height:18rem;flex-direction:column;border:1px solid color-mix(in srgb,var(--ink) 18%,transparent);padding:1.5rem}
+.review-stars{font-size:.75rem}
+.review-card blockquote{margin:1.5rem 0 auto;font:400 1.35rem/1.55 "Bodoni Moda",serif}
+.review-author{display:flex;flex-direction:column;margin-top:2rem;font-size:.82rem}
+.review-author strong{font-size:.9rem}.review-author span{opacity:.65}
+
 #bag{border-bottom:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}
 #bag h2{margin:.25rem 0 1rem}
 .cart-items{display:flex;flex-direction:column}
@@ -139,6 +154,8 @@ footer{border-top:1px solid;font-size:.9rem}
   .category-grid{grid-template-columns:1fr}
   .category-card{min-height:14rem}
   .wishlist-items{grid-template-columns:1fr}
+  .review-grid{grid-template-columns:1fr}
+  .reviews-heading{align-items:start;flex-direction:column}
   .detail-view{grid-template-columns:1fr}
   .detail-art{min-height:18rem}
   .detail-copy{padding:1.5rem}
