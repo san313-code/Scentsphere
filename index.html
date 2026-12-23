@@ -82,6 +82,27 @@
     </div>
     <p class="result-count" id="resultCount" aria-live="polite"></p>
   </div>
+  <div class="catalog-options" aria-label="Additional fragrance filters">
+    <label>
+      Price
+      <select id="priceFilter">
+        <option value="all">All prices</option>
+        <option value="under110">Under $110</option>
+        <option value="110to125">$110 - $125</option>
+        <option value="over125">Over $125</option>
+      </select>
+    </label>
+    <label>
+      Sort
+      <select id="sortFilter">
+        <option value="featured">Featured</option>
+        <option value="name">Name A-Z</option>
+        <option value="price-low">Price: low to high</option>
+        <option value="price-high">Price: high to low</option>
+      </select>
+    </label>
+    <button id="resetFilters" type="button">Reset filters</button>
+  </div>
   <div class="product-grid" id="productGrid"></div>
 </section>
 <section class="story" id="story">

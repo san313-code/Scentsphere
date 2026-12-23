@@ -58,6 +58,10 @@ footer{border-top:1px solid;font-size:.9rem}
 .catalog-search button{position:absolute;right:.45rem;border:0;font-size:1.25rem;padding:.3rem .55rem}
 .catalog-toolbar{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1.25rem}
 .result-count{margin:0;font-size:.82rem;opacity:.65}
+.catalog-options{display:flex;align-items:end;gap:.75rem;border-top:1px solid color-mix(in srgb,var(--ink) 15%,transparent);border-bottom:1px solid color-mix(in srgb,var(--ink) 15%,transparent);padding:.8rem 0;margin-bottom:1.25rem}
+.catalog-options label{display:flex;flex-direction:column;gap:.25rem;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.catalog-options select{min-width:9.5rem;height:2.5rem;border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);border-radius:0;background:var(--bg);color:var(--ink);font:400 .85rem Figtree,system-ui,sans-serif;padding:.45rem 2rem .45rem .65rem}
+.catalog-options button{height:2.5rem;margin-left:auto;padding:.45rem .75rem;border:0;text-decoration:underline}
 .filters{display:flex;gap:.45rem}
 .filter{border:0;border-bottom:1px solid transparent;padding:.45rem .2rem}
 .filter.active{border-bottom-color:var(--ink)}
@@ -102,6 +106,9 @@ footer{border-top:1px solid;font-size:.9rem}
   .product-art{height:20rem}
   .filters{width:100%;justify-content:space-between}
   .catalog-toolbar{align-items:flex-start;flex-direction:column}
+  .catalog-options{display:grid;grid-template-columns:1fr 1fr;width:100%}
+  .catalog-options select{width:100%;min-width:0}
+  .catalog-options button{grid-column:1/-1;width:max-content;margin-left:0}
   .result-count{align-self:flex-end}
   #bag p{align-items:flex-start}
 }

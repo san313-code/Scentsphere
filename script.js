@@ -7,6 +7,8 @@ const S=[
 {n:"Velvet Nocturne",m:"Dark amber for the hours after midnight.",t:"Cardamom, orange peel",h:"Incense, tobacco",b:"Amber, labdanum",p:135,c:"#d3c1a7",l:"#7d4c32",group:"warm"}];
 const $=id=>document.getElementById(id),bag=S.map(()=>0);let cur=0;
 let activeFilter="all";
+let activePrice="all";
+let activeSort="featured";
 function show(i){cur=i;const s=S[i];
 for(const [k,v] of [["name",s.n],["label",s.n],["mood",s.m],["top",s.t],["heart",s.h],["base",s.b]])$(k).textContent=v;
 $("add").textContent=`Add 50 ml to bag, $${s.p}`;
@@ -25,11 +27,18 @@ $("bagBtn").onclick=()=>{const b=$("bag");b.hidden=!b.hidden;$("bagBtn").setAttr
 function drawCatalog(filter=activeFilter){
   activeFilter=filter;
   const query=$("searchInput").value.trim().toLowerCase();
-  const matches=S.filter(s=>{
+  let matches=S.filter(s=>{
     const inFilter=filter==="all"||s.group===filter;
+    const inPrice=activePrice==="all"
+      ||(activePrice==="under110"&&s.p<110)
+      ||(activePrice==="110to125"&&s.p>=110&&s.p<=125)
+      ||(activePrice==="over125"&&s.p>125);
     const searchable=[s.n,s.m,s.t,s.h,s.b,s.group].join(" ").toLowerCase();
-    return inFilter&&searchable.includes(query);
+    return inFilter&&inPrice&&searchable.includes(query);
   });
+  if(activeSort==="name")matches=[...matches].sort((a,b)=>a.n.localeCompare(b.n));
+  if(activeSort==="price-low")matches=[...matches].sort((a,b)=>a.p-b.p);
+  if(activeSort==="price-high")matches=[...matches].sort((a,b)=>b.p-a.p);
   $("clearSearch").hidden=query.length===0;
   $("resultCount").textContent=`${matches.length} ${matches.length===1?"fragrance":"fragrances"}`;
   $("productGrid").innerHTML=matches.length?matches.map(s=>{
@@ -61,6 +70,28 @@ $("searchInput").oninput=()=>drawCatalog();
 $("clearSearch").onclick=()=>{
   $("searchInput").value="";
   $("searchInput").focus();
+  drawCatalog();
+};
+$("priceFilter").onchange=e=>{
+  activePrice=e.target.value;
+  drawCatalog();
+};
+$("sortFilter").onchange=e=>{
+  activeSort=e.target.value;
+  drawCatalog();
+};
+$("resetFilters").onclick=()=>{
+  activeFilter="all";
+  activePrice="all";
+  activeSort="featured";
+  $("searchInput").value="";
+  $("priceFilter").value="all";
+  $("sortFilter").value="featured";
+  document.querySelectorAll(".filter").forEach(button=>{
+    const active=button.dataset.filter==="all";
+    button.classList.toggle("active",active);
+    button.setAttribute("aria-pressed",active);
+  });
   drawCatalog();
 };
 document.querySelectorAll("[data-category]").forEach(card=>{
