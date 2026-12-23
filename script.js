@@ -7,7 +7,7 @@ const S=[
 {n:"Velvet Nocturne",m:"Dark amber for the hours after midnight.",d:"A rich, enveloping blend of spice, incense and polished amber.",t:"Cardamom, orange peel",h:"Incense, tobacco",b:"Amber, labdanum",p:135,c:"#d3c1a7",l:"#7d4c32",group:"warm",lasting:"9-11 hours",stock:2}];
 const $=id=>document.getElementById(id),bag=S.map(()=>0);let cur=0;
 try{
-  const savedBag=JSON.parse(localStorage.getItem("ondine-cart"));
+  const savedBag=JSON.parse(localStorage.getItem("scentsphere-cart")||localStorage.getItem("ondine-cart"));
   if(Array.isArray(savedBag)&&savedBag.length===S.length){
     savedBag.forEach((quantity,i)=>{
       bag[i]=Number.isInteger(quantity)&&quantity>0?quantity:0;
@@ -19,7 +19,7 @@ let activePrice="all";
 let activeSort="featured";
 let wishlist;
 try{
-  wishlist=new Set(JSON.parse(localStorage.getItem("ondine-wishlist"))||[]);
+  wishlist=new Set(JSON.parse(localStorage.getItem("scentsphere-wishlist")||localStorage.getItem("ondine-wishlist"))||[]);
 }catch{
   wishlist=new Set();
 }
@@ -51,7 +51,7 @@ $("bag").innerHTML="<h2>Your cart</h2>"+(count
       <button class="clear-cart" type="button" data-cart-action="clear">Clear cart</button>
     </div>`
   :"<p>Your cart is empty. Explore the collection to find your fragrance.</p>");
-localStorage.setItem("ondine-cart",JSON.stringify(bag));
+localStorage.setItem("scentsphere-cart",JSON.stringify(bag));
 }
 S.forEach((s,i)=>{const b=document.createElement("button");b.textContent=s.n;b.onclick=()=>show(i);$("picks").append(b)});
 $("add").onclick=()=>{if(S[cur].stock>0)bag[cur]++;drawBag()};
@@ -100,7 +100,7 @@ $("wishlist").onclick=e=>{
   if(!e.target.matches("[data-remove-wishlist]"))return;
   const i=Number(e.target.dataset.removeWishlist);
   wishlist.delete(i);
-  localStorage.setItem("ondine-wishlist",JSON.stringify([...wishlist]));
+  localStorage.setItem("scentsphere-wishlist",JSON.stringify([...wishlist]));
   drawWishlist();
   drawCatalog();
 };
@@ -147,7 +147,7 @@ $("productDialog").onclick=e=>{
   if(e.target.matches("[data-detail-wishlist]")){
     const i=Number(e.target.dataset.detailWishlist);
     wishlist.has(i)?wishlist.delete(i):wishlist.add(i);
-    localStorage.setItem("ondine-wishlist",JSON.stringify([...wishlist]));
+    localStorage.setItem("scentsphere-wishlist",JSON.stringify([...wishlist]));
     drawWishlist();
     drawCatalog();
     openProductDetails(i);
@@ -251,7 +251,7 @@ $("productGrid").onclick=e=>{
   if(e.target.matches("[data-wishlist]")){
     const i=Number(e.target.dataset.wishlist);
     wishlist.has(i)?wishlist.delete(i):wishlist.add(i);
-    localStorage.setItem("ondine-wishlist",JSON.stringify([...wishlist]));
+    localStorage.setItem("scentsphere-wishlist",JSON.stringify([...wishlist]));
     drawWishlist();
     drawCatalog();
   }
