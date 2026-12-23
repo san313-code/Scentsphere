@@ -1,7 +1,10 @@
 const S=[
-{n:"Tidewater",m:"Cool and clean, like linen dried beside the sea.",t:"Bergamot, sea salt",h:"Sage, iris",b:"Driftwood, white musk",p:95,c:"#c9d9d3",l:"#5f8f84"},
-{n:"Fig Hour",m:"Green and milky, a late afternoon under the tree.",t:"Fig leaf, mandarin",h:"Fig fruit, violet",b:"Sandalwood, tonka",p:110,c:"#dccbd9",l:"#7d4f74"},
-{n:"Ember Rose",m:"Warm and smoky, made for evenings.",t:"Pink pepper, plum",h:"Damask rose, clove",b:"Oud, amber",p:125,c:"#e6c3bd",l:"#9c3848"}];
+{n:"Tidewater",m:"Cool and clean, like linen dried beside the sea.",t:"Bergamot, sea salt",h:"Sage, iris",b:"Driftwood, white musk",p:95,c:"#c9d9d3",l:"#5f8f84",group:"fresh"},
+{n:"Fig Hour",m:"Green and milky, a late afternoon under the tree.",t:"Fig leaf, mandarin",h:"Fig fruit, violet",b:"Sandalwood, tonka",p:110,c:"#dccbd9",l:"#7d4f74",group:"floral"},
+{n:"Ember Rose",m:"Warm and smoky, made for evenings.",t:"Pink pepper, plum",h:"Damask rose, clove",b:"Oud, amber",p:125,c:"#e6c3bd",l:"#9c3848",group:"warm"},
+{n:"Green Room",m:"A quiet garden after the morning rain.",t:"Cucumber, basil",h:"Neroli, tomato leaf",b:"Oak moss, cedar",p:105,c:"#bfcfb9",l:"#547151",group:"fresh"},
+{n:"Quiet Iris",m:"Powdered petals, pale woods and soft skin.",t:"Pear, violet leaf",h:"Iris, magnolia",b:"Cashmere, vanilla",p:115,c:"#d8d4e2",l:"#77718e",group:"floral"},
+{n:"Velvet Nocturne",m:"Dark amber for the hours after midnight.",t:"Cardamom, orange peel",h:"Incense, tobacco",b:"Amber, labdanum",p:135,c:"#d3c1a7",l:"#7d4c32",group:"warm"}];
 const $=id=>document.getElementById(id),bag=S.map(()=>0);let cur=0;
 function show(i){cur=i;const s=S[i];
 for(const [k,v] of [["name",s.n],["label",s.n],["mood",s.m],["top",s.t],["heart",s.h],["base",s.b]])$(k).textContent=v;
@@ -17,4 +20,35 @@ S.forEach((s,i)=>{const b=document.createElement("button");b.textContent=s.n;b.o
 $("add").onclick=()=>{bag[cur]++;drawBag()};
 $("bag").onclick=e=>{const i=e.target.dataset.i;if(i!==undefined){bag[i]--;drawBag()}};
 $("bagBtn").onclick=()=>{const b=$("bag");b.hidden=!b.hidden;$("bagBtn").setAttribute("aria-expanded",!b.hidden)};
+
+function drawCatalog(filter="all"){
+  $("productGrid").innerHTML=S.filter(s=>filter==="all"||s.group===filter).map((s,i)=>{
+    const realIndex=S.indexOf(s);
+    return `<article class="product-card">
+      <div class="product-art" style="--card-tint:${s.c};--card-liquid:${s.l}">
+        <div class="mini-bottle"><span>${s.n}</span></div>
+      </div>
+      <div class="product-info">
+        <div class="product-meta"><h3>${s.n}</h3><strong>$${s.p}</strong></div>
+        <p class="product-notes">${s.t} · ${s.h} · ${s.b}</p>
+        <button class="card-add" data-add="${realIndex}">Add 50 ml to bag</button>
+      </div>
+    </article>`;
+  }).join("");
+}
+
+$("filters").onclick=e=>{
+  if(!e.target.matches("[data-filter]"))return;
+  document.querySelectorAll(".filter").forEach(b=>{
+    const active=b===e.target;
+    b.classList.toggle("active",active);
+    b.setAttribute("aria-pressed",active);
+  });
+  drawCatalog(e.target.dataset.filter);
+};
+$("productGrid").onclick=e=>{
+  if(e.target.matches("[data-add]")){bag[Number(e.target.dataset.add)]++;drawBag()}
+};
+
+drawCatalog();
 show(0);drawBag();

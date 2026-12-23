@@ -9,7 +9,14 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><div class="logo">Ondine</div><button id="bagBtn" aria-expanded="false">Bag (0)</button></header>
+<header>
+  <a class="logo" href="#">Ondine</a>
+  <nav aria-label="Main navigation">
+    <a href="#catalog">Fragrances</a>
+    <a href="#story">Our story</a>
+  </nav>
+  <button id="bagBtn" aria-expanded="false">Bag (0)</button>
+</header>
 <section id="bag" hidden aria-live="polite"></section>
 <main>
 <section class="hero">
@@ -22,7 +29,22 @@
 </div>
 <div class="stage" aria-hidden="true"><div class="cap"></div><div class="neck"></div><div class="bottle"><span id="label"></span></div></div>
 </section>
-<section class="story">
+<section id="catalog" class="catalog">
+  <div class="catalog-heading">
+    <div>
+      <p class="eyebrow">The collection</p>
+      <h2>Find your signature</h2>
+    </div>
+    <div class="filters" id="filters" aria-label="Filter fragrances">
+      <button class="filter active" data-filter="all" aria-pressed="true">All</button>
+      <button class="filter" data-filter="fresh" aria-pressed="false">Fresh</button>
+      <button class="filter" data-filter="floral" aria-pressed="false">Floral</button>
+      <button class="filter" data-filter="warm" aria-pressed="false">Warm</button>
+    </div>
+  </div>
+  <div class="product-grid" id="productGrid"></div>
+</section>
+<section class="story" id="story">
 <h2>Made slowly, in small batches</h2>
 <div><p>Each Ondine fragrance is an eau de parfum, blended by hand and rested for six weeks before bottling.</p>
 <p>Spray once on the wrist and give it an hour. The top notes fade first, and what stays is the scent you will live with.</p></div>
