@@ -1,10 +1,10 @@
 const S=[
-{n:"Tidewater",m:"Cool and clean, like linen dried beside the sea.",t:"Bergamot, sea salt",h:"Sage, iris",b:"Driftwood, white musk",p:95,c:"#c9d9d3",l:"#5f8f84",group:"fresh"},
-{n:"Fig Hour",m:"Green and milky, a late afternoon under the tree.",t:"Fig leaf, mandarin",h:"Fig fruit, violet",b:"Sandalwood, tonka",p:110,c:"#dccbd9",l:"#7d4f74",group:"floral"},
-{n:"Ember Rose",m:"Warm and smoky, made for evenings.",t:"Pink pepper, plum",h:"Damask rose, clove",b:"Oud, amber",p:125,c:"#e6c3bd",l:"#9c3848",group:"warm"},
-{n:"Green Room",m:"A quiet garden after the morning rain.",t:"Cucumber, basil",h:"Neroli, tomato leaf",b:"Oak moss, cedar",p:105,c:"#bfcfb9",l:"#547151",group:"fresh"},
-{n:"Quiet Iris",m:"Powdered petals, pale woods and soft skin.",t:"Pear, violet leaf",h:"Iris, magnolia",b:"Cashmere, vanilla",p:115,c:"#d8d4e2",l:"#77718e",group:"floral"},
-{n:"Velvet Nocturne",m:"Dark amber for the hours after midnight.",t:"Cardamom, orange peel",h:"Incense, tobacco",b:"Amber, labdanum",p:135,c:"#d3c1a7",l:"#7d4c32",group:"warm"}];
+{n:"Tidewater",m:"Cool and clean, like linen dried beside the sea.",d:"A bright eau de parfum for slow mornings and open windows.",t:"Bergamot, sea salt",h:"Sage, iris",b:"Driftwood, white musk",p:95,c:"#c9d9d3",l:"#5f8f84",group:"fresh",lasting:"6-8 hours"},
+{n:"Fig Hour",m:"Green and milky, a late afternoon under the tree.",d:"A soft, leafy fragrance with a creamy heart and warm woody finish.",t:"Fig leaf, mandarin",h:"Fig fruit, violet",b:"Sandalwood, tonka",p:110,c:"#dccbd9",l:"#7d4f74",group:"floral",lasting:"7-9 hours"},
+{n:"Ember Rose",m:"Warm and smoky, made for evenings.",d:"Damask rose meets glowing spice and resin in a deep evening perfume.",t:"Pink pepper, plum",h:"Damask rose, clove",b:"Oud, amber",p:125,c:"#e6c3bd",l:"#9c3848",group:"warm",lasting:"8-10 hours"},
+{n:"Green Room",m:"A quiet garden after the morning rain.",d:"Herbal and fresh, with crisp leaves and the calm of wet earth.",t:"Cucumber, basil",h:"Neroli, tomato leaf",b:"Oak moss, cedar",p:105,c:"#bfcfb9",l:"#547151",group:"fresh",lasting:"6-8 hours"},
+{n:"Quiet Iris",m:"Powdered petals, pale woods and soft skin.",d:"An intimate floral with pear brightness and a cashmere-soft base.",t:"Pear, violet leaf",h:"Iris, magnolia",b:"Cashmere, vanilla",p:115,c:"#d8d4e2",l:"#77718e",group:"floral",lasting:"7-9 hours"},
+{n:"Velvet Nocturne",m:"Dark amber for the hours after midnight.",d:"A rich, enveloping blend of spice, incense and polished amber.",t:"Cardamom, orange peel",h:"Incense, tobacco",b:"Amber, labdanum",p:135,c:"#d3c1a7",l:"#7d4c32",group:"warm",lasting:"9-11 hours"}];
 const $=id=>document.getElementById(id),bag=S.map(()=>0);let cur=0;
 try{
   const savedBag=JSON.parse(localStorage.getItem("ondine-cart"));
@@ -102,6 +102,52 @@ $("wishlist").onclick=e=>{
   drawCatalog();
 };
 
+function openProductDetails(i){
+  const s=S[i];
+  $("productDetails").innerHTML=`<div class="detail-view" style="--detail-tint:${s.c}">
+    <div class="detail-art">
+      <div class="mini-bottle" style="--card-liquid:${s.l}"><span>${s.n}</span></div>
+    </div>
+    <div class="detail-copy">
+      <p class="eyebrow">${s.group} eau de parfum</p>
+      <h2 id="detailName">${s.n}</h2>
+      <p class="detail-mood">${s.d}</p>
+      <dl class="detail-notes">
+        <dt>Top</dt><dd>${s.t}</dd>
+        <dt>Heart</dt><dd>${s.h}</dd>
+        <dt>Base</dt><dd>${s.b}</dd>
+      </dl>
+      <div class="detail-meta">
+        <span><small>Size</small>50 ml</span>
+        <span><small>Wear</small>${s.lasting}</span>
+        <span><small>Price</small>$${s.p}</span>
+      </div>
+      <div class="detail-actions">
+        <button class="detail-add" type="button" data-detail-add="${i}">Add to cart</button>
+        <button class="detail-wishlist" type="button" data-detail-wishlist="${i}" aria-label="${wishlist.has(i)?`Remove ${s.n} from wishlist`:`Add ${s.n} to wishlist`}">${wishlist.has(i)?"♥":"♡"}</button>
+      </div>
+    </div>
+  </div>`;
+  $("productDialog").showModal();
+}
+
+$("dialogClose").onclick=()=>$("productDialog").close();
+$("productDialog").onclick=e=>{
+  if(e.target===e.currentTarget)$("productDialog").close();
+  if(e.target.matches("[data-detail-add]")){
+    bag[Number(e.target.dataset.detailAdd)]++;
+    drawBag();
+  }
+  if(e.target.matches("[data-detail-wishlist]")){
+    const i=Number(e.target.dataset.detailWishlist);
+    wishlist.has(i)?wishlist.delete(i):wishlist.add(i);
+    localStorage.setItem("ondine-wishlist",JSON.stringify([...wishlist]));
+    drawWishlist();
+    drawCatalog();
+    openProductDetails(i);
+  }
+};
+
 function drawCatalog(filter=activeFilter){
   activeFilter=filter;
   const query=$("searchInput").value.trim().toLowerCase();
@@ -124,10 +170,10 @@ function drawCatalog(filter=activeFilter){
     return `<article class="product-card">
       <div class="product-art" style="--card-tint:${s.c};--card-liquid:${s.l}">
         <button class="wishlist-toggle" data-wishlist="${realIndex}" aria-label="${wishlist.has(realIndex)?`Remove ${s.n} from wishlist`:`Add ${s.n} to wishlist`}" aria-pressed="${wishlist.has(realIndex)}">${wishlist.has(realIndex)?"♥":"♡"}</button>
-        <div class="mini-bottle"><span>${s.n}</span></div>
+        <button class="mini-bottle detail-trigger" type="button" data-detail="${realIndex}" aria-label="View ${s.n} details"><span>${s.n}</span></button>
       </div>
       <div class="product-info">
-        <div class="product-meta"><h3>${s.n}</h3><strong>$${s.p}</strong></div>
+        <div class="product-meta"><h3><button class="product-name-button" type="button" data-detail="${realIndex}">${s.n}</button></h3><strong>$${s.p}</strong></div>
         <p class="product-notes">${s.t} · ${s.h} · ${s.b}</p>
         <button class="card-add" data-add="${realIndex}">Add 50 ml to bag</button>
       </div>
@@ -186,6 +232,9 @@ document.querySelectorAll("[data-category]").forEach(card=>{
   };
 });
 $("productGrid").onclick=e=>{
+  if(e.target.closest("[data-detail]")){
+    openProductDetails(Number(e.target.closest("[data-detail]").dataset.detail));
+  }
   if(e.target.matches("[data-add]")){bag[Number(e.target.dataset.add)]++;drawBag()}
   if(e.target.matches("[data-wishlist]")){
     const i=Number(e.target.dataset.wishlist);

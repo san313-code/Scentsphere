@@ -72,7 +72,7 @@ footer{border-top:1px solid;font-size:.9rem}
 .product-art::before{content:"";position:absolute;width:18rem;height:18rem;border-radius:50%;background:var(--card-tint);bottom:-8rem;opacity:.8}
 .wishlist-toggle{position:absolute;top:.75rem;right:.75rem;z-index:2;width:2.5rem;height:2.5rem;border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);border-radius:50%;padding:0;font-size:1.15rem;line-height:1;background:color-mix(in srgb,var(--bg) 88%,transparent)}
 .wishlist-toggle[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.mini-bottle{width:7.5rem;height:11.5rem;border:5px solid #ffffffb0;border-radius:1.2rem 1.2rem .4rem .4rem;background:linear-gradient(#ffffff55 20%,var(--card-liquid) 20%);display:grid;place-items:center;position:absolute;top:7rem;box-shadow:0 1.2rem 2.5rem #17262b18}
+.mini-bottle{width:7.5rem;height:11.5rem;border:5px solid #ffffffb0;border-radius:1.2rem 1.2rem .4rem .4rem;background:linear-gradient(#ffffff55 20%,var(--card-liquid) 20%);display:grid;place-items:center;position:absolute;top:7rem;box-shadow:0 1.2rem 2.5rem #17262b18;padding:0}
 .mini-bottle::before{content:"";position:absolute;width:2.2rem;height:2.5rem;background:#17262b;bottom:calc(100% - 1px)}
 .mini-bottle::after{content:"";position:absolute;width:3.2rem;height:.8rem;background:#c1ad7b;bottom:calc(100% + 2.4rem)}
 .mini-bottle span{background:#fff;color:#17262b;padding:.35rem .55rem;font:1rem "Bodoni Moda",serif;z-index:1}
@@ -83,6 +83,27 @@ footer{border-top:1px solid;font-size:.9rem}
 .product-notes{min-height:3.2rem;margin:.55rem 0 1.15rem;font-size:.88rem;opacity:.75}
 .card-add{width:100%;border:1px solid var(--ink);padding:.65rem}
 .card-add:hover,.buy:hover{background:var(--bg);color:var(--ink)}
+.product-name-button{border:0;padding:0;text-align:left;font:400 1.55rem "Bodoni Moda",serif}
+.product-name-button:hover{text-decoration:underline;text-underline-offset:.25rem}
+.detail-view{display:grid;grid-template-columns:minmax(15rem,.85fr) 1fr;min-height:32rem}
+.detail-art{display:grid;place-items:center;position:relative;background:var(--detail-tint);overflow:hidden}
+.detail-art::before{content:"";position:absolute;width:26rem;height:26rem;border-radius:50%;background:var(--detail-tint);filter:brightness(.94);bottom:-16rem}
+.detail-art .mini-bottle{position:relative;top:auto;transform:scale(1.18)}
+.detail-copy{display:flex;flex-direction:column;justify-content:center;padding:3rem}
+.detail-copy .eyebrow{margin:0 0 .75rem}
+.detail-copy h2{font-size:clamp(2.5rem,5vw,4.5rem);margin:0 0 1rem}
+.detail-mood{max-width:32rem;margin:0 0 1.5rem;opacity:.78}
+.detail-notes{display:grid;grid-template-columns:5rem 1fr;gap:.35rem;margin:0 0 1.5rem;border-block:1px solid color-mix(in srgb,var(--ink) 18%,transparent);padding:.8rem 0}
+.detail-notes dt{font-weight:600}.detail-notes dd{margin:0}
+.detail-meta{display:flex;gap:2rem;margin-bottom:1.5rem;font-size:.85rem}
+.detail-meta span{display:flex;flex-direction:column}
+.detail-meta small{opacity:.65;text-transform:uppercase;letter-spacing:.08em}
+.detail-actions{display:flex;gap:.75rem}
+.detail-actions button{min-height:3rem}.detail-actions .detail-add{flex:1;background:var(--ink);color:var(--bg)}
+.detail-actions .detail-wishlist{width:3.25rem;padding:0;font-size:1.25rem}
+.product-dialog{max-width:58rem;width:calc(100% - 2rem);border:1px solid color-mix(in srgb,var(--ink) 18%,transparent);padding:0;color:var(--ink);background:var(--bg)}
+.product-dialog::backdrop{background:#17262baa;backdrop-filter:blur(.25rem)}
+.dialog-close{position:absolute;top:.75rem;right:.75rem;z-index:3;width:2.5rem;height:2.5rem;border-radius:50%;padding:0;font-size:1.35rem}
 .no-results{grid-column:1/-1;border:1px solid color-mix(in srgb,var(--ink) 18%,transparent);padding:3rem 1.25rem;text-align:center}
 .no-results p{margin:.25rem 0 0;opacity:.65}
 
@@ -118,6 +139,10 @@ footer{border-top:1px solid;font-size:.9rem}
   .category-grid{grid-template-columns:1fr}
   .category-card{min-height:14rem}
   .wishlist-items{grid-template-columns:1fr}
+  .detail-view{grid-template-columns:1fr}
+  .detail-art{min-height:18rem}
+  .detail-copy{padding:1.5rem}
+  .product-dialog{max-height:calc(100dvh - 2rem);overflow:auto}
 }
 @media(max-width:500px){
   header,section,footer{padding-inline:1rem}
