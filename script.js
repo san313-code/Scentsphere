@@ -9,6 +9,12 @@ const $=id=>document.getElementById(id),bag=S.map(()=>0);let cur=0;
 let activeFilter="all";
 let activePrice="all";
 let activeSort="featured";
+let wishlist;
+try{
+  wishlist=new Set(JSON.parse(localStorage.getItem("ondine-wishlist"))||[]);
+}catch{
+  wishlist=new Set();
+}
 function show(i){cur=i;const s=S[i];
 for(const [k,v] of [["name",s.n],["label",s.n],["mood",s.m],["top",s.t],["heart",s.h],["base",s.b]])$(k).textContent=v;
 $("add").textContent=`Add 50 ml to bag, $${s.p}`;
@@ -23,6 +29,27 @@ S.forEach((s,i)=>{const b=document.createElement("button");b.textContent=s.n;b.o
 $("add").onclick=()=>{bag[cur]++;drawBag()};
 $("bag").onclick=e=>{const i=e.target.dataset.i;if(i!==undefined){bag[i]--;drawBag()}};
 $("bagBtn").onclick=()=>{const b=$("bag");b.hidden=!b.hidden;$("bagBtn").setAttribute("aria-expanded",!b.hidden)};
+
+function drawWishlist(){
+  $("wishlistBtn").textContent=`Wishlist (${wishlist.size})`;
+  $("wishlist").innerHTML="<h2>Your wishlist</h2>"+(wishlist.size
+    ?`<div class="wishlist-items">${[...wishlist].map(i=>`<div class="wishlist-item"><strong>${S[i].n}</strong><button data-remove-wishlist="${i}" type="button">Remove</button></div>`).join("")}</div>`
+    :"<p>Your wishlist is empty. Save fragrances you would like to revisit.</p>");
+}
+
+$("wishlistBtn").onclick=()=>{
+  const panel=$("wishlist");
+  panel.hidden=!panel.hidden;
+  $("wishlistBtn").setAttribute("aria-expanded",!panel.hidden);
+};
+$("wishlist").onclick=e=>{
+  if(!e.target.matches("[data-remove-wishlist]"))return;
+  const i=Number(e.target.dataset.removeWishlist);
+  wishlist.delete(i);
+  localStorage.setItem("ondine-wishlist",JSON.stringify([...wishlist]));
+  drawWishlist();
+  drawCatalog();
+};
 
 function drawCatalog(filter=activeFilter){
   activeFilter=filter;
@@ -45,6 +72,7 @@ function drawCatalog(filter=activeFilter){
     const realIndex=S.indexOf(s);
     return `<article class="product-card">
       <div class="product-art" style="--card-tint:${s.c};--card-liquid:${s.l}">
+        <button class="wishlist-toggle" data-wishlist="${realIndex}" aria-label="${wishlist.has(realIndex)?`Remove ${s.n} from wishlist`:`Add ${s.n} to wishlist`}" aria-pressed="${wishlist.has(realIndex)}">${wishlist.has(realIndex)?"♥":"♡"}</button>
         <div class="mini-bottle"><span>${s.n}</span></div>
       </div>
       <div class="product-info">
@@ -108,7 +136,15 @@ document.querySelectorAll("[data-category]").forEach(card=>{
 });
 $("productGrid").onclick=e=>{
   if(e.target.matches("[data-add]")){bag[Number(e.target.dataset.add)]++;drawBag()}
+  if(e.target.matches("[data-wishlist]")){
+    const i=Number(e.target.dataset.wishlist);
+    wishlist.has(i)?wishlist.delete(i):wishlist.add(i);
+    localStorage.setItem("ondine-wishlist",JSON.stringify([...wishlist]));
+    drawWishlist();
+    drawCatalog();
+  }
 };
 
 drawCatalog();
+drawWishlist();
 show(0);drawBag();

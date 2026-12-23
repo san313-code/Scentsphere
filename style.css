@@ -10,6 +10,7 @@ h1,h2,.logo{font-family:"Bodoni Moda",Didot,serif;font-weight:400;line-height:1.
 .logo{font-size:1.6rem;text-decoration:none;color:inherit}
 header nav{display:flex;gap:1.5rem;margin-left:auto}
 header nav a{color:inherit;text-decoration:none;font-size:.9rem}
+.header-actions{display:flex;gap:.5rem}
 h1{font-size:clamp(3rem,9vw,6.5rem);margin:0 0 1rem}
 h2{font-size:2.2rem;margin:0 0 1rem}
 button{font:600 1rem Figtree,system-ui,sans-serif;color:var(--ink);background:none;border:1px solid var(--ink);padding:.7rem 1.2rem;cursor:pointer}
@@ -69,6 +70,8 @@ footer{border-top:1px solid;font-size:.9rem}
 .product-card{border:1px solid color-mix(in srgb,var(--ink) 18%,transparent);background:color-mix(in srgb,var(--bg) 92%,white)}
 .product-art{height:22rem;display:grid;place-items:center;position:relative;overflow:hidden}
 .product-art::before{content:"";position:absolute;width:18rem;height:18rem;border-radius:50%;background:var(--card-tint);bottom:-8rem;opacity:.8}
+.wishlist-toggle{position:absolute;top:.75rem;right:.75rem;z-index:2;width:2.5rem;height:2.5rem;border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);border-radius:50%;padding:0;font-size:1.15rem;line-height:1;background:color-mix(in srgb,var(--bg) 88%,transparent)}
+.wishlist-toggle[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .mini-bottle{width:7.5rem;height:11.5rem;border:5px solid #ffffffb0;border-radius:1.2rem 1.2rem .4rem .4rem;background:linear-gradient(#ffffff55 20%,var(--card-liquid) 20%);display:grid;place-items:center;position:absolute;top:7rem;box-shadow:0 1.2rem 2.5rem #17262b18}
 .mini-bottle::before{content:"";position:absolute;width:2.2rem;height:2.5rem;background:#17262b;bottom:calc(100% - 1px)}
 .mini-bottle::after{content:"";position:absolute;width:3.2rem;height:.8rem;background:#c1ad7b;bottom:calc(100% + 2.4rem)}
@@ -87,6 +90,12 @@ footer{border-top:1px solid;font-size:.9rem}
 #bag h2{margin:.25rem 0 1rem}
 #bag p{display:flex;justify-content:space-between;align-items:center;gap:1rem}
 #bag p button{border:0;text-decoration:underline;padding:.25rem}
+#wishlist{border-bottom:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}
+#wishlist h2{margin:.25rem 0 1rem}
+.wishlist-items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem}
+.wishlist-item{display:flex;justify-content:space-between;align-items:center;gap:.75rem;border:1px solid color-mix(in srgb,var(--ink) 18%,transparent);padding:.75rem}
+.wishlist-item strong{font-family:"Bodoni Moda",serif;font-weight:400}
+.wishlist-item button{border:0;text-decoration:underline;padding:.25rem;font-size:.85rem}
 
 @media(max-width:760px){
   header{flex-wrap:wrap}
@@ -96,6 +105,7 @@ footer{border-top:1px solid;font-size:.9rem}
   .catalog-search{width:100%}
   .category-grid{grid-template-columns:1fr}
   .category-card{min-height:14rem}
+  .wishlist-items{grid-template-columns:1fr}
 }
 @media(max-width:500px){
   header,section,footer{padding-inline:1rem}
