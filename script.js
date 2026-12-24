@@ -1,12 +1,12 @@
 const S=[
-{n:"Oud & Saffron",m:"Rich, deep and quietly opulent.",d:"A luxurious oud fragrance warmed by saffron and resinous woods.",t:"Saffron, bergamot",h:"Rose, oud",b:"Amber, cedar",p:2402,c:"#e6c3bd",l:"#9c3848",group:"warm",lasting:"8-10 hours",stock:8},
-{n:"Berries Weekend Pink",m:"Bright, sweet and effortlessly playful.",d:"A fruity floral eau de parfum with a soft pink finish.",t:"Red berries, pink grapefruit",h:"Rose petals, peony",b:"Musk, vanilla",p:1690,c:"#dccbd9",l:"#7d4f74",group:"floral",lasting:"6-8 hours",stock:12},
-{n:"Nomads Land",m:"Earthy, smoky and made for the open road.",d:"A bold woody fragrance with smoky depth and warm spice.",t:"Spice, citrus",h:"Leather, amber",b:"Oud, sandalwood",p:2224,c:"#d3c1a7",l:"#7d4c32",group:"warm",lasting:"8-10 hours",stock:3},
-{n:"Oud & Vanilla",m:"Creamy, warm and softly mysterious.",d:"Smooth vanilla wrapped in golden oud and aromatic woods.",t:"Vanilla, orange",h:"Oud, resin",b:"Tonka, cedar",p:2046,c:"#dccbd9",l:"#77718e",group:"warm",lasting:"7-9 hours",stock:6},
-{n:"Oud Mood Silk",m:"Elegant silk with a warm oud heart.",d:"A refined woody fragrance balancing soft florals and golden oud.",t:"Pink pepper, plum",h:"Oud, iris",b:"Silk musk, amber",p:2224,c:"#e6c3bd",l:"#9c3848",group:"warm",lasting:"8-10 hours",stock:2},
-{n:"Ramz Silver",m:"Clean, crisp and confidently modern.",d:"A cool aromatic fragrance built around fresh woods and musk.",t:"Apple, bergamot",h:"Lavender, sage",b:"Oakmoss, musk",p:1868,c:"#c9d9d3",l:"#5f8f84",group:"fresh",lasting:"6-8 hours",stock:10},
-{n:"Ramz Gold",m:"Warm gold with a polished, smoky edge.",d:"A rich amber fragrance with spice, oud and a smooth woody base.",t:"Saffron, cardamom",h:"Leather, incense",b:"Oud, amber",p:2402,c:"#d3c1a7",l:"#7d4c32",group:"warm",lasting:"9-11 hours",stock:4},
-{n:"Club 2 Club",m:"Dark, energetic and made for the night.",d:"A masculine evening fragrance with aromatic freshness and a deep base.",t:"Mint, citrus",h:"Geranium, woods",b:"Leather, amber",p:1957,c:"#bfcfb9",l:"#547151",group:"fresh",lasting:"7-9 hours",stock:7}];
+{n:"Oud & Saffron",m:"Rich, deep and quietly opulent.",d:"A luxurious oud fragrance warmed by saffron and resinous woods.",t:"Saffron, bergamot",h:"Rose, oud",b:"Amber, cedar",p:249.99,c:"#e6c3bd",l:"#9c3848",group:"warm",lasting:"8-10 hours",stock:8},
+{n:"Berries Weekend Pink",m:"Bright, sweet and effortlessly playful.",d:"A fruity floral eau de parfum with a soft pink finish.",t:"Red berries, pink grapefruit",h:"Rose petals, peony",b:"Musk, vanilla",p:249.99,c:"#dccbd9",l:"#7d4f74",group:"floral",lasting:"6-8 hours",stock:12},
+{n:"Nomads Land",m:"Earthy, smoky and made for the open road.",d:"A bold woody fragrance with smoky depth and warm spice.",t:"Spice, citrus",h:"Leather, amber",b:"Oud, sandalwood",p:249.99,c:"#d3c1a7",l:"#7d4c32",group:"warm",lasting:"8-10 hours",stock:3},
+{n:"Oud & Vanilla",m:"Creamy, warm and softly mysterious.",d:"Smooth vanilla wrapped in golden oud and aromatic woods.",t:"Vanilla, orange",h:"Oud, resin",b:"Tonka, cedar",p:249.99,c:"#dccbd9",l:"#77718e",group:"warm",lasting:"7-9 hours",stock:6},
+{n:"Oud Mood Silk",m:"Elegant silk with a warm oud heart.",d:"A refined woody fragrance balancing soft florals and golden oud.",t:"Pink pepper, plum",h:"Oud, iris",b:"Silk musk, amber",p:199.99,c:"#e6c3bd",l:"#9c3848",group:"warm",lasting:"8-10 hours",stock:2},
+{n:"Ramz Silver",m:"Clean, crisp and confidently modern.",d:"A cool aromatic fragrance built around fresh woods and musk.",t:"Apple, bergamot",h:"Lavender, sage",b:"Oakmoss, musk",p:320.00,c:"#c9d9d3",l:"#5f8f84",group:"fresh",lasting:"6-8 hours",stock:10},
+{n:"Ramz Gold",m:"Warm gold with a polished, smoky edge.",d:"A rich amber fragrance with spice, oud and a smooth woody base.",t:"Saffron, cardamom",h:"Leather, incense",b:"Oud, amber",p:320.00,c:"#d3c1a7",l:"#7d4c32",group:"warm",lasting:"9-11 hours",stock:4},
+{n:"Club 2 Club",m:"Dark, energetic and made for the night.",d:"A masculine evening fragrance with aromatic freshness and a deep base.",t:"Mint, citrus",h:"Geranium, woods",b:"Leather, amber",p:280.00,c:"#bfcfb9",l:"#547151",group:"fresh",lasting:"7-9 hours",stock:7}];
 const formatRand=n=>`R${n.toLocaleString("en-ZA")}`;
 const $=id=>document.getElementById(id),bag=S.map(()=>0);let cur=0;
 try{
@@ -28,7 +28,7 @@ try{
 }
 function show(i){cur=i;const s=S[i];
 for(const [k,v] of [["name",s.n],["mood",s.m],["top",s.t],["heart",s.h],["base",s.b]])$(k).textContent=v;
-$("add").textContent=s.stock===0?`Out of stock · ${formatRand(s.p)}`:`Add 50 ml to bag, ${formatRand(s.p)}`;
+$("add").textContent=s.stock===0?`Out of stock · ${formatRand(s.p)}`:`Add 100 ml to bag, ${formatRand(s.p)}`;
 $("add").disabled=s.stock===0;
 document.documentElement.style.setProperty("--tint",s.c);
 document.documentElement.style.setProperty("--liquid",s.l);
@@ -38,7 +38,7 @@ const count=bag.reduce((a,b)=>a+b,0),total=bag.reduce((a,q,i)=>a+q*S[i].p,0);
 $("bagBtn").textContent=`Cart (${count})`;
 $("bag").innerHTML="<h2>Your cart</h2>"+(count
   ?`<div class="cart-items">${bag.map((q,i)=>q?`<div class="cart-item">
-      <div class="cart-item-info"><strong>${S[i].n}</strong><small>50 ml · ${formatRand(S[i].p)}</small></div>
+      <div class="cart-item-info"><strong>${S[i].n}</strong><small>100 ml · ${formatRand(S[i].p)}</small></div>
       <div class="quantity-control" aria-label="Quantity for ${S[i].n}">
         <button type="button" data-cart-action="decrease" data-i="${i}" aria-label="Decrease ${S[i].n} quantity">&minus;</button>
         <span>${q}</span>
@@ -126,7 +126,7 @@ function openProductDetails(i){
         <dt>Base</dt><dd>${s.b}</dd>
       </dl>
       <div class="detail-meta">
-        <span><small>Size</small>50 ml</span>
+        <span><small>Size</small>100 ml</span>
         <span><small>Wear</small>${s.lasting}</span>
         <span><small>Price</small>${formatRand(s.p)}</span>
       </div>
@@ -187,7 +187,7 @@ function drawCatalog(filter=activeFilter){
         <div class="product-meta"><h3><button class="product-name-button" type="button" data-detail="${realIndex}">${s.n}</button></h3><strong>${formatRand(s.p)}</strong></div>
         <p class="product-notes">${s.t} · ${s.h} · ${s.b}</p>
         <p class="stock-status ${stockClass}"><span aria-hidden="true"></span>${stockLabel}</p>
-        <button class="card-add" data-add="${realIndex}" ${s.stock===0?"disabled":""}>${s.stock===0?"Unavailable":"Add 50 ml to bag"}</button>
+        <button class="card-add" data-add="${realIndex}" ${s.stock===0?"disabled":""}>${s.stock===0?"Unavailable":"Add 100 ml to bag"}</button>
       </div>
     </article>`;
   }).join(""):`<div class="no-results"><strong>No fragrances found</strong><p>Try another name or scent note.</p></div>`;
