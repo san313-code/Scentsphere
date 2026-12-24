@@ -1,13 +1,15 @@
 const S=[
-{n:"Tidewater",m:"Cool and clean, like linen dried beside the sea.",d:"A bright eau de parfum for slow mornings and open windows.",t:"Bergamot, sea salt",h:"Sage, iris",b:"Driftwood, white musk",p:95,c:"#c9d9d3",l:"#5f8f84",group:"fresh",lasting:"6-8 hours",stock:12},
-{n:"Fig Hour",m:"Green and milky, a late afternoon under the tree.",d:"A soft, leafy fragrance with a creamy heart and warm woody finish.",t:"Fig leaf, mandarin",h:"Fig fruit, violet",b:"Sandalwood, tonka",p:110,c:"#dccbd9",l:"#7d4f74",group:"floral",lasting:"7-9 hours",stock:3},
-{n:"Ember Rose",m:"Warm and smoky, made for evenings.",d:"Damask rose meets glowing spice and resin in a deep evening perfume.",t:"Pink pepper, plum",h:"Damask rose, clove",b:"Oud, amber",p:125,c:"#e6c3bd",l:"#9c3848",group:"warm",lasting:"8-10 hours",stock:8},
-{n:"Green Room",m:"A quiet garden after the morning rain.",d:"Herbal and fresh, with crisp leaves and the calm of wet earth.",t:"Cucumber, basil",h:"Neroli, tomato leaf",b:"Oak moss, cedar",p:105,c:"#bfcfb9",l:"#547151",group:"fresh",lasting:"6-8 hours",stock:0},
-{n:"Quiet Iris",m:"Powdered petals, pale woods and soft skin.",d:"An intimate floral with pear brightness and a cashmere-soft base.",t:"Pear, violet leaf",h:"Iris, magnolia",b:"Cashmere, vanilla",p:115,c:"#d8d4e2",l:"#77718e",group:"floral",lasting:"7-9 hours",stock:6},
-{n:"Velvet Nocturne",m:"Dark amber for the hours after midnight.",d:"A rich, enveloping blend of spice, incense and polished amber.",t:"Cardamom, orange peel",h:"Incense, tobacco",b:"Amber, labdanum",p:135,c:"#d3c1a7",l:"#7d4c32",group:"warm",lasting:"9-11 hours",stock:2}];
+{n:"Oud & Saffron",m:"Rich, deep and quietly opulent.",d:"A luxurious oud fragrance warmed by saffron and resinous woods.",t:"Saffron, bergamot",h:"Rose, oud",b:"Amber, cedar",p:135,c:"#e6c3bd",l:"#9c3848",group:"warm",lasting:"8-10 hours",stock:8},
+{n:"Berries Weekend Pink",m:"Bright, sweet and effortlessly playful.",d:"A fruity floral eau de parfum with a soft pink finish.",t:"Red berries, pink grapefruit",h:"Rose petals, peony",b:"Musk, vanilla",p:95,c:"#dccbd9",l:"#7d4f74",group:"floral",lasting:"6-8 hours",stock:12},
+{n:"Nomads Land",m:"Earthy, smoky and made for the open road.",d:"A bold woody fragrance with smoky depth and warm spice.",t:"Spice, citrus",h:"Leather, amber",b:"Oud, sandalwood",p:125,c:"#d3c1a7",l:"#7d4c32",group:"warm",lasting:"8-10 hours",stock:3},
+{n:"Oud & Vanilla",m:"Creamy, warm and softly mysterious.",d:"Smooth vanilla wrapped in golden oud and aromatic woods.",t:"Vanilla, orange",h:"Oud, resin",b:"Tonka, cedar",p:115,c:"#dccbd9",l:"#77718e",group:"warm",lasting:"7-9 hours",stock:6},
+{n:"Oud Mood Silk",m:"Elegant silk with a warm oud heart.",d:"A refined woody fragrance balancing soft florals and golden oud.",t:"Pink pepper, plum",h:"Oud, iris",b:"Silk musk, amber",p:125,c:"#e6c3bd",l:"#9c3848",group:"warm",lasting:"8-10 hours",stock:2},
+{n:"Ramz Silver",m:"Clean, crisp and confidently modern.",d:"A cool aromatic fragrance built around fresh woods and musk.",t:"Apple, bergamot",h:"Lavender, sage",b:"Oakmoss, musk",p:105,c:"#c9d9d3",l:"#5f8f84",group:"fresh",lasting:"6-8 hours",stock:10},
+{n:"Ramz Gold",m:"Warm gold with a polished, smoky edge.",d:"A rich amber fragrance with spice, oud and a smooth woody base.",t:"Saffron, cardamom",h:"Leather, incense",b:"Oud, amber",p:135,c:"#d3c1a7",l:"#7d4c32",group:"warm",lasting:"9-11 hours",stock:4},
+{n:"Club 2 Club",m:"Dark, energetic and made for the night.",d:"A masculine evening fragrance with aromatic freshness and a deep base.",t:"Mint, citrus",h:"Geranium, woods",b:"Leather, amber",p:110,c:"#bfcfb9",l:"#547151",group:"fresh",lasting:"7-9 hours",stock:7}];
 const $=id=>document.getElementById(id),bag=S.map(()=>0);let cur=0;
 try{
-  const savedBag=JSON.parse(localStorage.getItem("scentsphere-cart")||localStorage.getItem("ondine-cart"));
+  const savedBag=JSON.parse(localStorage.getItem("scentsphere-cart-v2")||"[]");
   if(Array.isArray(savedBag)&&savedBag.length===S.length){
     savedBag.forEach((quantity,i)=>{
       bag[i]=Number.isInteger(quantity)&&quantity>0?quantity:0;
@@ -19,7 +21,7 @@ let activePrice="all";
 let activeSort="featured";
 let wishlist;
 try{
-  wishlist=new Set(JSON.parse(localStorage.getItem("scentsphere-wishlist")||localStorage.getItem("ondine-wishlist"))||[]);
+  wishlist=new Set(JSON.parse(localStorage.getItem("scentsphere-wishlist-v2")||"[]"));
 }catch{
   wishlist=new Set();
 }
@@ -51,7 +53,7 @@ $("bag").innerHTML="<h2>Your cart</h2>"+(count
       <button class="clear-cart" type="button" data-cart-action="clear">Clear cart</button>
     </div>`
   :"<p>Your cart is empty. Explore the collection to find your fragrance.</p>");
-localStorage.setItem("scentsphere-cart",JSON.stringify(bag));
+localStorage.setItem("scentsphere-cart-v2",JSON.stringify(bag));
 }
 S.forEach((s,i)=>{const b=document.createElement("button");b.textContent=s.n;b.onclick=()=>show(i);$("picks").append(b)});
 $("add").onclick=()=>{if(bag[cur]<S[cur].stock)bag[cur]++;drawBag()};
@@ -100,7 +102,7 @@ $("wishlist").onclick=e=>{
   if(!e.target.matches("[data-remove-wishlist]"))return;
   const i=Number(e.target.dataset.removeWishlist);
   wishlist.delete(i);
-  localStorage.setItem("scentsphere-wishlist",JSON.stringify([...wishlist]));
+  localStorage.setItem("scentsphere-wishlist-v2",JSON.stringify([...wishlist]));
   drawWishlist();
   drawCatalog();
 };
@@ -147,7 +149,7 @@ $("productDialog").onclick=e=>{
   if(e.target.matches("[data-detail-wishlist]")){
     const i=Number(e.target.dataset.detailWishlist);
     wishlist.has(i)?wishlist.delete(i):wishlist.add(i);
-    localStorage.setItem("scentsphere-wishlist",JSON.stringify([...wishlist]));
+    localStorage.setItem("scentsphere-wishlist-v2",JSON.stringify([...wishlist]));
     drawWishlist();
     drawCatalog();
     openProductDetails(i);
@@ -251,7 +253,7 @@ $("productGrid").onclick=e=>{
   if(e.target.matches("[data-wishlist]")){
     const i=Number(e.target.dataset.wishlist);
     wishlist.has(i)?wishlist.delete(i):wishlist.add(i);
-    localStorage.setItem("scentsphere-wishlist",JSON.stringify([...wishlist]));
+    localStorage.setItem("scentsphere-wishlist-v2",JSON.stringify([...wishlist]));
     drawWishlist();
     drawCatalog();
   }
@@ -261,7 +263,7 @@ drawCatalog();
 drawWishlist();
 show(0);drawBag();
 
-function slug(s){return s.n.toLowerCase().replace(/ /g,"-")}
+function slug(s){return s.n.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}
 const video=$("heroVideo"),toggle=$("videoToggle");
 const label=()=>toggle.textContent=video.paused?"Play video":"Pause video";
 video.onplay=video.onpause=label;
