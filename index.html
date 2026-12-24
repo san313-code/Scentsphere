@@ -28,6 +28,23 @@
 <section id="wishlist" hidden aria-live="polite"></section>
 <section id="bag" hidden aria-live="polite"></section>
 <main>
+<section class="hero3d" aria-labelledby="heroTitle">
+  <div id="stage" role="img" aria-label="Interactive 3D view of a Scentsphere perfume bottle"></div>
+  <div class="hero3d-tools">
+    <button type="button" id="capBtn" aria-pressed="false">Open Bottle</button>
+    <button type="button" id="sprayBtn">Try the Spray</button>
+    <button type="button" id="tiltBtn">Tilt Bottle</button>
+    <button type="button" id="soundBtn" aria-pressed="true">Sound On</button>
+    <button type="button" id="spin">Pause Rotation</button>
+    <button type="button" id="resetView">Reset View</button>
+  </div>
+  <div class="hero3d-text">
+    <h1 id="heroTitle">Find Your Signature Scent.</h1>
+    <p>Explore a collection of fragrances for every style, mood, and occasion.</p>
+    <a class="primary" href="#categories">Explore Fragrances</a>
+    <a href="#catalog">Shop Collection</a>
+  </div>
+</section>
 <section class="hero">
 <div class="hero-copy">
 <h1 id="name"></h1>
@@ -36,8 +53,6 @@
 <dl><dt>Top</dt><dd id="top"></dd><dt>Heart</dt><dd id="heart"></dd><dt>Base</dt><dd id="base"></dd></dl>
 <button class="buy" id="add"></button>
 </div>
-<video id="heroVideo" autoplay muted loop playsinline preload="metadata" poster="assets/hero-poster.jpg" aria-hidden="true"><source src="assets/hero.mp4" type="video/mp4"></video>
-<button type="button" id="videoToggle" class="video-toggle">Pause video</button>
 </section>
 <section id="categories" class="categories">
   <div class="section-heading">
@@ -96,9 +111,9 @@
       Price
       <select id="priceFilter">
         <option value="all">All prices</option>
-        <option value="under110">Under $110</option>
-        <option value="110to125">$110 - $125</option>
-        <option value="over125">Over $125</option>
+        <option value="under2000">Under R2,000</option>
+        <option value="2000to2200">R2,000 - R2,200</option>
+        <option value="over2200">Over R2,200</option>
       </select>
     </label>
     <label>
@@ -149,7 +164,7 @@
 <section class="story" id="story">
 <div>
   <p class="eyebrow">About us</p>
-  <h2>Made slowly, in small batches</h2>
+  <h2>Bringing you perfumes you'll love.</h2>
 </div>
 <div>
   <p>At Scentsphere, we believe everyone deserves to find a fragrance they love. We source perfumes from different suppliers and make them available to customers looking for quality scents at reasonable prices.</p>
@@ -208,5 +223,9 @@
   <div id="productDetails"></div>
 </dialog>
 <script src="script.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/environments/RoomEnvironment.js"></script>
+<script src="hero3d.js"></script>
 </body>
 </html>
