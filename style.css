@@ -220,7 +220,7 @@ header button[aria-expanded=true]{background:var(--gold);color:#000}
 .eyebrow{text-transform:none;letter-spacing:.02em;font-size:1rem;font-weight:400}
 .hero{position:relative;max-width:none;display:flex;align-items:center;min-height:min(46rem,88svh);overflow:hidden;background:#000;color:#f8f4ea;padding-block:4rem}
 .hero iframe{position:absolute;inset:0 0 0 auto;width:min(56.25vh,50vw);height:100%;border:0}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000 5%,#000b 40%,#0000 68%)}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#000 5%,#000b 40%,#0000 68%)}
 .hero-copy{position:relative;z-index:1;width:min(33rem,100%)}
 .hero h1{font-size:clamp(3.4rem,8vw,6.5rem);line-height:.95}
 .hero button{color:#f8f4ea;border-color:#c8ad7888}
