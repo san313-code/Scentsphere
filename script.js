@@ -265,12 +265,6 @@ drawWishlist();
 show(0);drawBag();
 
 function slug(s){return s.n.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}
-const video=$("heroVideo"),toggle=$("videoToggle");
-const label=()=>toggle.textContent=video.paused?"Play video":"Pause video";
-video.onplay=video.onpause=label;
-toggle.onclick=()=>video.paused?video.play():video.pause();
-if(matchMedia("(prefers-reduced-motion: reduce)").matches){video.removeAttribute("autoplay");video.pause()}
-label();
 if("IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
   document.querySelectorAll(".section-heading,.category-grid,.catalog-heading,.review-grid,.story>div,.service-card,.contact-checkout>article").forEach(el=>{el.classList.add("reveal");io.observe(el)});
